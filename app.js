@@ -112,9 +112,19 @@ if(document.modelContext?.registerTool) {
  })).catch(()=>{}); } catch {}
 }
 if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
- navigator.serviceWorker.register('./sw.js').then(async registration=>{
-  await navigator.serviceWorker.ready;
-  if(registration.active) $('offline-status').textContent='✓ Ready for offline study';
- }).catch(()=>{$('offline-status').textContent='Offline cache unavailable · local files still work';});
+ // After load, so the offline download never competes with the page itself.
+ window.addEventListener('load',async()=>{
+  try {
+   const registration=await navigator.serviceWorker.register('./sw.js');
+   // A worker only becomes active once its cache is complete, and it keeps that cache while an update installs or fails.
+   // So only a first install needs watching: it ends up active, or redundant if a download failed.
+   if(!registration.active) await new Promise((resolve,reject)=>{
+    const worker=registration.installing||registration.waiting;
+    const check=()=>{if(worker.state==='activating'||worker.state==='activated')resolve();else if(worker.state==='redundant')reject(new Error('Install failed'));};
+    worker.addEventListener('statechange',check);check();
+   });
+   $('offline-status').textContent='✓ Ready for offline study';
+  } catch {$('offline-status').textContent='Offline cache unavailable · local files still work';}
+ });
 }
 })();

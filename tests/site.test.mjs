@@ -120,7 +120,7 @@ test('Kotlin lessons expose the packaged coroutines PDF in a new tab',async()=>{
 test('offline PDF navigation serves the document instead of the app shell',async()=>{
  const handlers={};const pdfURL='https://guide.test/docs/study-guides/kotlin-coroutines-study-guide.pdf';let assets=[];
  const document=new Response(await readFile('docs/study-guides/kotlin-coroutines-study-guide.pdf'),{headers:{'Content-Type':'application/pdf'}});
- const scope={self:{location:{origin:'https://guide.test'},registration:{scope:'https://guide.test/'},addEventListener:(t,f)=>handlers[t]=f,skipWaiting:async()=>{}},caches:{open:async()=>({addAll:async a=>{assets=a;}}),match:async r=>r.url===pdfURL?document:new Response('<html>App shell</html>')},fetch:async()=>{throw new Error('offline');},URL};
+ const scope={self:{location:{origin:'https://guide.test'},registration:{scope:'https://guide.test/'},addEventListener:(t,f)=>handlers[t]=f,skipWaiting:async()=>{}},Request:class{constructor(url){this.url=url;}},caches:{open:async()=>({addAll:async a=>{assets=a.map(r=>r.url);},match:async()=>new Response(html)}),match:async r=>new URL(r,'https://guide.test/').href===pdfURL?document:new Response('<html>App shell</html>')},fetch:async()=>{throw new Error('offline');},URL,setTimeout(){}};
  vm.runInNewContext(await readFile('sw.js','utf8'),scope);
  let pending;handlers.install({waitUntil:p=>pending=p});await pending;
  assert.ok(assets.includes('./docs/study-guides/kotlin-coroutines-study-guide.pdf'),'PDF must be available after offline setup');
@@ -130,14 +130,15 @@ test('offline PDF navigation serves the document instead of the app shell',async
 });
 test('service worker caches every local dependency and falls back offline',async()=>{
  const handlers={};const cacheMap=new Map();let added=[];const deleted=[];
- const scope={self:{location:{origin:'https://guide.test'},registration:{scope:'https://guide.test/'},addEventListener:(t,f)=>handlers[t]=f,skipWaiting:async()=>{},clients:{claim:async()=>{}}},caches:{open:async()=>({addAll:async assets=>{added=assets;}}),keys:async()=>['android-field-guide-old','unrelated'],delete:async k=>deleted.push(k),match:async k=>cacheMap.get(typeof k==='string'?k:k.url)},fetch:async()=>{throw new Error('offline');},URL};
+ const scope={self:{location:{origin:'https://guide.test'},registration:{scope:'https://guide.test/'},addEventListener:(t,f)=>handlers[t]=f,skipWaiting:async()=>{},clients:{claim:async()=>{}}},Request:class{constructor(url){this.url=url;}},caches:{open:async()=>({addAll:async assets=>{added=assets.map(r=>r.url);},match:async()=>new Response(html)}),keys:async()=>['android-field-guide-old','unrelated'],delete:async k=>deleted.push(k),match:async k=>cacheMap.get(typeof k==='string'?k:k.url)},fetch:async()=>{throw new Error('offline');},URL,setTimeout(){}};
  vm.runInNewContext(await readFile('sw.js','utf8'),scope);
  let pending;handlers.install({waitUntil:p=>pending=p});await pending;
  for(const asset of added)await access(asset==='./'?'index.html':asset.split('?')[0]);
  for(const file of [...html.matchAll(/(?:src|href)="([^"#]+)"/g)].map(x=>x[1]).filter(x=>!x.startsWith('http')))assert.ok(added.includes(`./${file}`));
  handlers.activate({waitUntil:p=>pending=p});await pending;assert.deepEqual(deleted,['android-field-guide-old']);
- cacheMap.set('./index.html','offline page');handlers.fetch({request:{url:'https://guide.test/',method:'GET',mode:'navigate'},respondWith:p=>pending=p});assert.equal(await pending,'offline page');
- cacheMap.set('https://guide.test/app.js?v=11','cached js');handlers.fetch({request:{url:'https://guide.test/app.js?v=11',method:'GET',mode:'cors'},respondWith:p=>pending=p});assert.equal(await pending,'cached js');
+ cacheMap.set('./','offline page');handlers.fetch({request:{url:'https://guide.test/',method:'GET',mode:'navigate'},respondWith:p=>pending=p});assert.equal(await pending,'offline page');
+ const appURL=new URL(added.find(asset=>asset.startsWith('./app.js')),'https://guide.test/').href;
+ cacheMap.set(appURL,'cached js');handlers.fetch({request:{url:appURL,method:'GET',mode:'cors'},respondWith:p=>pending=p});assert.equal(await pending,'cached js');
 });
 test('skip link preserves current lesson and navigation focuses new heading',()=>{
  const {w,d,close}=boot({},'#android/compose');try{const link=d.querySelector('.skip-link');link.click();assert.equal(w.location.hash,'#android/compose');assert.equal(d.activeElement.id,'main');go(w,'design/rest');assert.equal(d.activeElement,d.querySelector('.lesson-heading'));}finally{close();}

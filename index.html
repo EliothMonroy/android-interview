@@ -2,11 +2,21 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#14251d"><meta name="description" content="Interactive Kotlin, Kotlin Coroutines, algorithms, Android and mobile system design interview preparation. Works offline.">
+<meta name="theme-color" content="#ffffff"><meta name="description" content="Interactive Kotlin, Kotlin Coroutines, algorithms, Android and mobile system design interview preparation. Works offline.">
 <title>Android Interview · Field Guide</title>
-<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css?v=11">
-<script>try{const t=localStorage.getItem('aifg-theme')||'system';document.documentElement.dataset.theme=t==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t}catch{}</script>
-<script defer src="content-kotlin.js?v=11"></script><script defer src="content-android.js?v=11"></script><script defer src="content-design-extra.js?v=11"></script><script defer src="content-interview-extra.js?v=11"></script><script defer src="content-kotlin-review.js?v=11"></script><script defer src="content-android-review.js?v=11"></script><script defer src="content-design-review.js?v=11"></script><script defer src="content-android-architecture.js?v=11"></script><script defer src="content-coroutines.js?v=11"></script><script defer src="course.js?v=11"></script><script defer src="app.js?v=11"></script>
+<meta property="og:type" content="website"><meta property="og:url" content="https://eliothmonroy.github.io/android-interview/"><meta property="og:title" content="Android Interview · Field Guide"><meta property="og:description" content="Interactive Kotlin, Kotlin Coroutines, algorithms, Android and mobile system design interview preparation. Works offline."><meta property="og:image" content="https://eliothmonroy.github.io/android-interview/icons/icon-512.png"><meta property="og:image:alt" content="Android Interview Field Guide icon"><meta name="twitter:card" content="summary">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css?v=12">
+<script>
+// Runs before first paint so the saved theme never flashes. The browser bar follows later changes made by app.js.
+(()=>{
+ let saved;try{saved=localStorage.getItem('aifg-theme');}catch{}
+ const root=document.documentElement,bar=document.querySelector('meta[name="theme-color"]');
+ const syncBar=()=>{bar.content=root.dataset.theme==='dark'?'#1a2527':'#ffffff';};
+ root.dataset.theme=saved==='dark'||saved!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+ syncBar();new MutationObserver(syncBar).observe(root,{attributeFilter:['data-theme']});
+})();
+</script>
+<script defer src="content-kotlin.js?v=12"></script><script defer src="content-android.js?v=12"></script><script defer src="content-design-extra.js?v=12"></script><script defer src="content-interview-extra.js?v=12"></script><script defer src="content-kotlin-review.js?v=12"></script><script defer src="content-android-review.js?v=12"></script><script defer src="content-design-review.js?v=12"></script><script defer src="content-android-architecture.js?v=12"></script><script defer src="content-coroutines.js?v=12"></script><script defer src="course.js?v=12"></script><script defer src="app.js?v=12"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to lesson</a>

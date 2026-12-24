@@ -12,7 +12,7 @@ npm run build
 git diff --check
 ```
 
-Preserve existing lesson IDs and local review history. Include shipped assets in the build and service-worker cache, and bump the cache name and versioned URLs together when assets change. Keep the site mobile-first, dependency-free at runtime, and usable offline.
+Preserve existing lesson IDs and local review history. List shipped assets in `ASSETS` in `sw.js`, which the build also uses, and run `npm run bump` when shipped files change. Keep the site mobile-first, dependency-free at runtime, and usable offline.
 
 For changes to the coroutines course, treat the PDF as a reference, not a copy contract. Author independent informational chapters with accurate, concise explanations and focused examples. Avoid page-number references, lab prerequisites, exercise schedules, dependency pins, and execution claims inherited from the PDF. Define snippet dependencies locally or identify the relevant Android/API context. Verify technical guidance against primary Kotlin and Android documentation and link relevant sources in chapter footers.
 
