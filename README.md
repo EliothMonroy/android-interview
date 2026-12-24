@@ -1,8 +1,10 @@
 # Android Interview Field Guide
 
+**Live site: https://eliothmonroy.github.io/android-interview/**
+
 A mobile-first, dependency-free study website with 102 primer lessons across Kotlin, data structures, algorithms, Android (Views and Compose), and mobile system design, plus a 32-chapter Kotlin Coroutines course with chapter-specific resource footers.
 
-Each lesson has a Kotlin example, a practical use case, a pitfall, a revealable interview answer, and an immediate-feedback quiz. The algorithms section also includes a step-through binary search lab. Reviewed lessons and light/dark/system preferences stay in local browser storage.
+Each lesson has a Kotlin example, a practical use case, a pitfall, a revealable interview answer, and an immediate-feedback quiz. The algorithms section also includes a step-through binary search lab. Reviewed lessons and light/dark/system preferences stay in local browser storage. The app makes no analytics or remote calls.
 
 ## Kotlin Coroutines course
 
@@ -12,25 +14,23 @@ The PDF is optional further reading. The web course does not reproduce its page 
 
 ## Study guides
 
-- [Kotlin coroutines study guide (PDF)](docs/study-guides/kotlin-coroutines-study-guide.pdf) - A 42-page guide to suspension, structured concurrency, cancellation, Flow, Android lifecycles, and testing, with a five-week study plan and worked exercises.
+- [Kotlin coroutines study guide (PDF)](docs/study-guides/kotlin-coroutines-study-guide.pdf) - A 42-page guide to suspension, structured concurrency, cancellation, Flow, Android lifecycles, and testing, with a five-week study plan and worked exercises. In the web app, select **Kotlin Primer**, then **Open coroutines study guide** near the top. It opens in a new tab.
 
 ## Run offline
 
-In the web app, select **Kotlin Primer**, then **Open coroutines study guide** near the top. The PDF opens in a new tab and is available offline after “Ready for offline study.” Keep the `docs/` directory with any local copy.
+**From the live site:** open it once and wait for “Ready for offline study” (at the top on phones, in the sidebar on wider screens). After that the guide, including the PDF, opens without a connection, and also when the server is failing or takes more than three seconds to answer. You can install it from the browser menu. Reference links and other pages of the site still need internet. Clearing site data, or the browser evicting it, removes the cached files and your progress.
 
-Open `index.html` directly in a browser. Keep the sibling CSS and JavaScript files together. No installation, CDN, API, or network is required to study. Copying code may require manual selection when clipboard permissions are unavailable.
+**From a local copy:** open `index.html` directly in a browser and keep the sibling files and the `docs/` directory with it. No installation, CDN, API, or network is required, so this is the most reliable long-term option. Copying code may require manual selection when clipboard permissions are unavailable.
 
-For service-worker caching and a local preview:
+To preview the service worker locally (it needs localhost or HTTPS), run this and open http://127.0.0.1:4173:
 
 ```sh
 python3 -m http.server 4173 --bind 127.0.0.1
 ```
 
-Open http://127.0.0.1:4173 and wait for “Ready for offline study.” The service worker needs localhost or HTTPS and one successful load before offline visits. Reference links need internet. Browser storage eviction or clearing site data removes cached files and progress. Keep a local copy for reliable long-term offline access. Private hosted authentication may require connectivity; the local copy does not.
-
 ## Develop and validate
 
-Node is only needed for development checks and packaging. The shipped site remains plain HTML, CSS, and JavaScript.
+Node (22.22.2+, 24.15+ or 26+, as jsdom requires) is only needed for development checks and packaging. The shipped site remains plain HTML, CSS, and JavaScript.
 
 ```sh
 npm ci
@@ -38,9 +38,30 @@ npm test
 npm run build
 ```
 
-`dist/` contains only the seventeen public assets, including the PDF. `jsdom` is a development-only test dependency. Tests execute all 102 lessons, quiz answers, theme changes, local progress, navigation, binary-search outcomes, and service-worker cache/fallback contracts, and PDF link/packaging/offline behavior. They do not replace real-device visual or offline-browser testing. Kotlin examples are statically reviewed teaching snippets, not an executable Android project; Android examples omit imports and app-specific setup.
+CI runs the same commands on every pull request and on pushes to `main`. GitHub Pages serves the root of `main` directly, so merging publishes the site; `npm run build` only packages the same files into a clean `dist/` for other hosts.
 
-Content lives in `content-kotlin.js` and `content-android.js`; official references appear under each primer. Keep section/lesson IDs stable to preserve saved progress. Bump the cache name in `sw.js` and the asset URL version in both `index.html` and the worker asset list whenever shipped assets change. Versioned URLs prevent an older cache from hiding new content. Serve all assets together. No analytics or remote calls are made by the study app.
+`jsdom` is a development-only test dependency. Tests execute every lesson, quiz answers, theme changes, local progress, navigation, binary-search outcomes, PDF packaging, and the service worker's install, update, and fallback rules. They do not replace real-device visual or offline-browser testing. Kotlin examples are statically reviewed teaching snippets, not an executable Android project; Android examples omit imports and app-specific setup.
+
+### Files
+
+| File | Purpose |
+| --- | --- |
+| `index.html`, `styles.css`, `app.js` | Page, styles, navigation, quizzes, progress, and theme |
+| `course.js` | Rendering for the coroutines course |
+| `content-kotlin.js` | Kotlin, data structures, and algorithms primers |
+| `content-kotlin-review.js` | Further Kotlin, data structures, and algorithms lessons |
+| `content-android.js` | Android and mobile system design primers |
+| `content-android-architecture.js`, `content-android-review.js` | Further Android lessons, including MVVM and MVI |
+| `content-design-extra.js`, `content-design-review.js` | Further system design lessons |
+| `content-interview-extra.js` | Applied drills across the primers |
+| `content-coroutines.js` | Coroutines course |
+| `sw.js`, `manifest.webmanifest`, `icon.svg`, `icons/` | Offline support and installation |
+
+Keep section/lesson IDs stable to preserve saved progress.
+
+### Changing shipped files
+
+Run `npm run bump` once per release that changes a shipped file. It raises the version in `sw.js` and the `?v=` URLs in `index.html`, so returning readers get the new files instead of cached ones. To add a file, list it in `ASSETS` in `sw.js` (the build uses the same list) and reference it from `index.html` or the manifest. Tests fail if the versions or lists disagree.
 
 On browsers exposing `document.modelContext`, an optional `set_current_lesson_reviewed` tool mirrors the visible review button. Its contract is tested with a mock registry; registration in a live WebMCP-enabled browser has not been verified.
 
