@@ -303,7 +303,7 @@ fun topK(values: IntArray, k: Int): List<Int> {
     }
     return result
 }`,
-        pitfall: 'This teaching version allocates subarrays. In production use standard sorting; sorted() returns a copy and sort() mutates.',
+        pitfall: 'This teaching version allocates subarrays. In production use standard sorting; sorted() returns a new List, sortedArray() a new array, and sort() mutates in place.',
         question: 'What makes this merge stable?',
         answer: 'On equal values it selects the left element first, preserving their original relative order.',
         quiz: { question: 'What does a stable sort preserve?', options: ['All original positions', 'Relative order of equal keys', 'Constant memory usage'], correct: 1, explanation: 'Items with equal sorting keys retain their relative ordering.' }
@@ -673,7 +673,7 @@ class DelayTest {
     }
 }
 // O(n) storage; union returns whether two components merged.`,
-      'Basic union-find cannot efficiently undo arbitrary deletions and does not reconstruct paths between vertices.',
+      'Basic union-find cannot efficiently support arbitrary edge deletions and does not reconstruct paths between vertices.',
       'How can union detect a cycle in an undirected graph?',
       'If an edge connects two vertices already in the same component, adding that edge closes a cycle.',
       'What does path compression change?', ['Vertex values', 'Parent links toward the root', 'Edge weights'], 1,

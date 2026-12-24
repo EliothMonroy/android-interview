@@ -13,14 +13,14 @@ const additions = {
       "question": "Which value is recomputed on every access?",
       "answer": "count runs its getter on every access, so it reads the current numbers.size. total computes only on its first successful lazy initialization and returns that cached sum afterward. The constructor accepts a List reference, which does not guarantee that another owner cannot mutate the underlying list. If it changes, count can reflect the new size while total remains an earlier sum. Choose a defensive input snapshot, a recalculating getter, or explicit cache invalidation according to the required freshness contract; lazy alone does not keep derived state synchronized with changing inputs.",
       "quiz": {
-        "question": "Which value is recomputed on every access?",
+        "question": "Report wraps a mutable list holding 1 and 2. You read count, append 3 to the list, then read total for the first time. What is total?",
         "options": [
-          "count",
-          "total",
-          "Both are always cached"
+          "3, because reading count initialized the report",
+          "6, because lazy runs on the first read of total",
+          "It throws, because the list changed"
         ],
-        "correct": 0,
-        "explanation": "A getter computes on access; lazy retains the first initialized value."
+        "correct": 1,
+        "explanation": "Reading count does not run the lazy block. The block runs after the append, so it sums 1, 2 and 3. Later list changes would not alter the cached 6."
       }
     },
     {
@@ -34,14 +34,14 @@ const additions = {
       "question": "What should you clarify before changing this to a set?",
       "answer": "Clarify whether repeated names represent distinct employees or duplicate records, and identify the actual deduplication key. Two employees can share a name, while one employee might appear with different display names. Converting each group to a set would silently discard repeated names and change the required output. If deduplication is requested, decide whether it applies before grouping, within departments, or globally, and define which record wins. Then choose the data structure and explain its equality, ordering, time, and storage behavior against that explicit contract.",
       "quiz": {
-        "question": "What should you clarify before changing this to a set?",
+        "question": "people holds, in order, (Z, Mia), (A, Zoe), (Z, Ana), (Z, Mia) as department and name. What does println(directory(people)) print?",
         "options": [
-          "Whether duplicate names must be preserved",
-          "The editor color scheme",
-          "Nothing; sets are always faster"
+          "{A=[Zoe], Z=[Ana, Mia, Mia]}",
+          "{Z=[Ana, Mia], A=[Zoe]}",
+          "{Z=[Ana, Mia, Mia], A=[Zoe]}"
         ],
-        "correct": 0,
-        "explanation": "Choose the data model from the required behavior, then discuss time and space."
+        "correct": 2,
+        "explanation": "groupBy keeps departments in first-encounter order and keeps both Mia records. Only the names inside each group are sorted."
       }
     }
   ],
@@ -57,14 +57,14 @@ const additions = {
       "question": "Why might this O(n) implementation be a good choice?",
       "answer": "For a small bounded history it is readable and easy to verify. A more complex O(1) structure is appropriate only if operation volume and size justify it.",
       "quiz": {
-        "question": "Why might this O(n) implementation be a good choice?",
+        "question": "The history grows to 50,000 terms, and reopening one must move it to the most-recent end without a linear scan. Which structure fits?",
         "options": [
-          "Because n never matters",
-          "Because a small fixed limit can favor simplicity",
-          "Because filterNot is O(1)"
+          "An ArrayList of terms",
+          "A HashSet of terms",
+          "An access-ordered LinkedHashMap keyed by term"
         ],
-        "correct": 1,
-        "explanation": "Use constraints to weigh complexity, constant factors and maintainability."
+        "correct": 2,
+        "explanation": "Its hash table finds the term and its links move the entry, both in expected O(1) time. A HashSet keeps no recency order, and an ArrayList must be scanned and shifted."
       }
     }
   ],
@@ -78,16 +78,16 @@ const additions = {
       "language": "kotlin",
       "pitfall": "A skewed tree has O(n) height and can overflow the call stack. Recomputing subtree height at every node makes a naive balance check O(n²).",
       "question": "How do you check balance in one traversal?",
-      "answer": "Return height for a balanced subtree and a failure sentinel for an unbalanced one. Propagate failure immediately and compare child heights at each node, visiting every node once.",
+      "answer": "Return height for a balanced subtree and a failure sentinel for an unbalanced one. Propagate failure immediately and compare child heights at each node, visiting each node at most once.",
       "quiz": {
-        "question": "How do you check balance in one traversal?",
+        "question": "A one-pass balance check returns a height, or -1 for an unbalanced subtree. A node receives -1 from its left child and 3 from its right. What should it return?",
         "options": [
-          "Sort the node values",
-          "Return both balance information and height",
-          "Run height again for every ancestor"
+          "-1",
+          "3",
+          "4"
         ],
-        "correct": 1,
-        "explanation": "A richer recursive return value avoids repeating work."
+        "correct": 0,
+        "explanation": "A tree containing an unbalanced subtree is unbalanced, so the failure value must pass upward. Treating -1 as a height and returning 1 + max(-1, 3) would hide the failure."
       }
     },
     {
@@ -101,14 +101,14 @@ const additions = {
       "question": "Why store indices rather than only temperatures?",
       "answer": "Indices let us compute the distance and write each answer at its original position. Values alone lose that information.",
       "quiz": {
-        "question": "Why store indices rather than only temperatures?",
+        "question": "After warmerDays processes [73, 71, 69, 72], which temperatures do the indices left on the stack refer to, from bottom to top?",
         "options": [
-          "To retain positions and calculate distances",
-          "To make sorting stable",
-          "To skip equal temperatures without checking"
+          "73, 71, 69, 72",
+          "73, 72",
+          "72"
         ],
-        "correct": 0,
-        "explanation": "The stack tracks unresolved positions, while the input array provides their values."
+        "correct": 1,
+        "explanation": "72 resolves 69 and then 71, so both are popped. It is not warmer than 73, which stays unresolved while the index of 72 is pushed."
       }
     },
     {
@@ -122,14 +122,14 @@ const additions = {
       "question": "Why look up the complement before inserting the current element?",
       "answer": "To avoid using the same element twice. The map contains only earlier indices, so any found pair has distinct positions.",
       "quiz": {
-        "question": "Why look up the complement before inserting the current element?",
+        "question": "What does twoSum(intArrayOf(4, 1, 5, 2), 6) return?",
         "options": [
-          "To prevent reusing the current index",
-          "To guarantee a sorted result",
-          "To remove duplicate values from the input"
+          "(1, 2)",
+          "(0, 3)",
+          "null, because two pairs match"
         ],
         "correct": 0,
-        "explanation": "The loop invariant is that seen contains previously visited positions only."
+        "explanation": "At index 2, value 5 finds its complement 1 at index 1 and the function returns. Values 4 and 2 also sum to 6, but the scan would complete that pair only at index 3."
       }
     }
   ],
