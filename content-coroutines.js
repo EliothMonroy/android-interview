@@ -131,7 +131,7 @@ window.PRIMERS.push({
               "Which scope receives a child operation?"
             ],
             [
-              "async { ... }.await()",
+              "deferred.await()",
               "Where is a concurrent result observed?"
             ],
             [
@@ -421,7 +421,7 @@ window.PRIMERS.push({
           "type": "table",
           "headers": [
             "API",
-            "Immediate result",
+            "Returns",
             "Typical purpose"
           ],
           "rows": [
@@ -516,9 +516,13 @@ window.PRIMERS.push({
           "type": "paragraph",
           "runs": [
             {
-              "text": "A try block catches an exception thrown while its own statements execute. Calling launch usually schedules work and returns a Job, so a surrounding catch does not enclose the later execution of the child body. The ownership relationship still exists: under an ordinary parent, an unhandled child failure can cancel the parent even though the original try block has already ended."
+              "text": "A try block catches an exception thrown while its own statements execute. Calling launch usually schedules work and returns a Job, so a surrounding catch does not enclose the later execution of the child body. The ownership relationship still exists: under an ordinary parent, an unhandled child failure can cancel the parent even though the original try block has already ended. In the first example, the inner catch never runs; the catch around the complete scope does."
             }
           ]
+        },
+        {
+          "type": "code",
+          "code": "import kotlinx.coroutines.coroutineScope\nimport kotlinx.coroutines.launch\nimport kotlinx.coroutines.runBlocking\n\nfun main() = runBlocking<Unit> {\n    try {\n        coroutineScope {\n            try {\n                launch { throw IllegalStateException(\"Sync failed\") }\n            } catch (failure: IllegalStateException) {\n                println(\"Caught around launch\")\n            }\n        }\n    } catch (failure: IllegalStateException) {\n        println(\"Caught around scope: ${failure.message}\")\n    }\n}"
         },
         {
           "type": "code",
@@ -528,7 +532,7 @@ window.PRIMERS.push({
           "type": "paragraph",
           "runs": [
             {
-              "text": "The async children here belong to coroutineScope. If activityCount fails, its sibling is cancelled and the scoped call throws to its caller after the group has completed its termination. This can happen before count.await is reached. The catch surrounds the complete operation, giving the caller a recovery boundary without leaving its own Job cancelled by that group failure."
+              "text": "In this second example, the async children belong to coroutineScope. If activityCount fails, its sibling is cancelled and the scoped call throws to its caller after the group has completed its termination. This can happen before count.await is reached. The catch surrounds the complete operation, giving the caller a recovery boundary without leaving its own Job cancelled by that group failure."
             }
           ]
         },
@@ -544,7 +548,7 @@ window.PRIMERS.push({
           "type": "paragraph",
           "runs": [
             {
-              "text": "A final log statement inside a launch-owning block proves only that execution reached that statement. Successful return from the complete structured operation is the meaningful completion boundary. The delays in this example describe competing work; exact wall-clock timing is not part of its API contract."
+              "text": "A final log statement inside a launch-owning block proves only that execution reached that statement. Successful return from the complete structured operation is the meaningful completion boundary. The delays in the second example describe competing work; exact wall-clock timing is not part of its API contract."
             }
           ]
         }
@@ -606,7 +610,7 @@ window.PRIMERS.push({
           "type": "paragraph",
           "runs": [
             {
-              "text": "Passing a fresh Job directly as a builder context replaces the inherited parent relationship and can detach work from the owner that readers expect. A manually created scope likewise requires an explicit lifecycle and shutdown policy. Framework scopes or lexical scope functions usually make the owner easier to identify. A useful review question is whether leaving the owning screen, request, or service stops every operation that should end with it."
+              "text": "Passing a fresh Job directly as a builder context replaces the inherited parent relationship and can detach work from the owner that readers expect. Since kotlinx.coroutines 1.11, the launch and async overloads that accept a Job are deprecated for this reason. A manually created scope likewise requires an explicit lifecycle and shutdown policy. Framework scopes or lexical scope functions usually make the owner easier to identify. A useful review question is whether leaving the owning screen, request, or service stops every operation that should end with it."
             }
           ]
         }
@@ -766,7 +770,7 @@ window.PRIMERS.push({
           "type": "paragraph",
           "runs": [
             {
-              "text": "The narrow NonCancellable region allows this illustrative suspending close to finish while cancellation is being processed. It should remain bounded and focused on release. Long network retries or new business operations in that region postpone shutdown and defeat the owner’s stopping policy. NonCancellable should not be passed to launch or async to keep ordinary work alive."
+              "text": "The narrow NonCancellable region allows this illustrative suspending close to finish while cancellation is being processed. It should remain bounded and focused on release. Long network retries or new business operations in that region postpone shutdown and defeat the owner’s stopping policy. NonCancellable should not be passed to launch or async to keep ordinary work alive. The kotlinx.coroutines 1.12 release candidate deprecates it in favor of a dedicated nonCancellable { } function; the stable 1.11 release provides only the form shown here."
             }
           ]
         },
@@ -774,7 +778,7 @@ window.PRIMERS.push({
           "type": "paragraph",
           "runs": [
             {
-              "text": "withTimeout throws TimeoutCancellationException when its own deadline expires. withTimeoutOrNull instead represents its own timeout with null; cancellation from an outer owner still propagates. A timeout does not forcibly interrupt arbitrary CPU code or a blocking library call, so observed elapsed time can exceed its duration while work and cleanup terminate."
+              "text": "withTimeout throws TimeoutCancellationException when its own deadline expires. That type is a CancellationException, so code that rethrows cancellation also rethrows an expired deadline, and a launch that lets it escape ends as cancelled without failing its parent. withTimeoutOrNull instead represents its own timeout with null; cancellation from an outer owner still propagates. Prefer it when an expired deadline is an ordinary failure to report. A timeout does not forcibly interrupt arbitrary CPU code or a blocking library call, so observed elapsed time can exceed its duration while work and cleanup terminate."
             }
           ]
         },
@@ -796,7 +800,7 @@ window.PRIMERS.push({
         {
           "title": "NonCancellable",
           "url": "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-non-cancellable/",
-          "description": "Narrow cancellation-resistant cleanup and builder limitations."
+          "description": "Narrow cancellation-resistant cleanup, builder limitations, and the 1.12 replacement."
         },
         {
           "title": "withTimeoutOrNull",
@@ -1303,7 +1307,7 @@ window.PRIMERS.push({
           "type": "paragraph",
           "runs": [
             {
-              "text": "Here the second collection starts a new countdown after the first finishes. The builder keeps no external mutable counter, so repeated collection has a clear meaning. Terminal operators express different demands: first returns after one matching value, take bounds a stream, and toList needs completion. An unbounded stream cannot produce a final complete list. Cancellation normally travels from the collecting coroutine into cooperative upstream work; a flow is not an independent lifetime owner."
+              "text": "Here the second collection starts a new countdown after the first finishes. The builder keeps no external mutable counter, so repeated collection has a clear meaning. Consumers can place different demands on a stream: the terminal operator first returns after one matching value, the intermediate operator take limits what a later terminal operator receives, and the terminal operator toList needs completion. An unbounded stream cannot produce a final complete list. Cancellation normally travels from the collecting coroutine into cooperative upstream work; a flow is not an independent lifetime owner."
             }
           ]
         }
@@ -1317,7 +1321,7 @@ window.PRIMERS.push({
         {
           "title": "Kotlin flows guide",
           "url": "https://kotlinlang.org/docs/coroutines-flow.html",
-          "description": "Flow builders, terminal operations, cancellation, and execution contexts."
+          "description": "Flow builders, collection, cancellation, and execution contexts."
         }
       ]
     },
@@ -1364,9 +1368,14 @@ window.PRIMERS.push({
           "description": "Upstream exception transparency, fallback values, and cancellation."
         },
         {
-          "title": "Kotlin flows guide",
-          "url": "https://kotlinlang.org/docs/coroutines-flow.html",
-          "description": "Transformation, combination, and latest-value operators."
+          "title": "combine",
+          "url": "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/combine.html",
+          "description": "Deriving values from the latest emission of each source."
+        },
+        {
+          "title": "collectLatest",
+          "url": "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/collect-latest.html",
+          "description": "Cancelling the previous collector action when a new value arrives."
         }
       ]
     },
@@ -1481,9 +1490,9 @@ window.PRIMERS.push({
           "description": "Replay, buffering, no-subscriber behavior, and broadcast delivery."
         },
         {
-          "title": "Android StateFlow and SharedFlow",
-          "url": "https://developer.android.com/kotlin/flow/stateflow-and-sharedflow",
-          "description": "Sharing cold producers and choosing an external sharing scope."
+          "title": "shareIn",
+          "url": "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/share-in.html",
+          "description": "Sharing one upstream collection with a chosen scope, start policy, and replay."
         }
       ]
     },
@@ -1506,7 +1515,7 @@ window.PRIMERS.push({
           "type": "paragraph",
           "runs": [
             {
-              "text": "A suspend declaration does not make blocking I/O safe on the main thread. In this Android example, CatalogRepository.load is a main-safe, cancellation-cooperative API supplied by the project. A blocking implementation moves its blocking operation to an injected dispatcher with withContext. refresh is called on Main, so request IDs, job replacement, and state publication are confined to the same thread."
+              "text": "A suspend declaration does not make blocking I/O safe on the main thread. In this Android example, CatalogRepository.load is a main-safe, cancellation-cooperative API supplied by the project. It reports its own expired deadlines as IOException; an escaping TimeoutCancellationException would be rethrown here as cancellation and leave the state at Loading. A blocking implementation moves its blocking operation to an injected dispatcher with withContext. refresh is called on Main, so request IDs, job replacement, and state publication are confined to the same thread."
             }
           ]
         },
