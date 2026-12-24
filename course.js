@@ -22,7 +22,7 @@
     switch(block.type) {
      case 'paragraph':return `<p${block.small?' class="course-reading"':''}>${runs(block.runs)}</p>`;
      case 'heading':return `<h3>${escape(block.text)}</h3>`;
-     case 'code':return `<div class="code-header"><span>KOTLIN / EXAMPLE ${++example}</span><button class="copy-button" data-copy-code="${example-1}" aria-label="Copy code example ${example}">Copy code</button></div><pre tabindex="0" aria-label="Kotlin example ${example}"><code>${highlight(block.code)}</code></pre>`;
+     case 'code':return `<div class="code-header"><span>KOTLIN / EXAMPLE ${++example}</span><button class="copy-button" data-copy-code="${example-1}" aria-label="Copy code example ${example}">Copy code</button></div><pre tabindex="0" role="group" aria-label="Kotlin example ${example}"><code>${highlight(block.code)}</code></pre>`;
      case 'note':return `<aside class="course-note"><h3>${escape(block.title)}</h3><p>${runs(block.runs)}</p></aside>`;
      case 'checkpoint':return `<details class="answer-card course-checkpoint"><summary><span>${escape(block.prompt)}</span><span aria-hidden="true">+</span></summary><p>${runs(block.runs)}</p></details>`;
      case 'table':return `<div class="course-table-wrap" role="region" aria-label="${escape(chapter.title)} comparison" tabindex="0"><table><thead><tr>${block.headers.map(h=>`<th scope="col">${escape(h)}</th>`).join('')}</tr></thead><tbody>${block.rows.map(row=>`<tr>${row.map(cell=>`<td>${escape(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
@@ -31,7 +31,7 @@
    }).join('')}</div>`;
  }
  function renderResources(chapter) {
-  return `<footer class="section-sources course-resources" id="chapter-resources" tabindex="-1" aria-labelledby="resources-heading"><h3 id="resources-heading">Go deeper · Chapter resources</h3>${chapter.sources.map(source=>`<p class="course-reference"><a data-reference-link href="${escape(safeHref(source.url))}" target="_blank" rel="noopener noreferrer">${escape(source.title)} ↗</a><span>${escape(source.description)}</span></p>`).join('')}<p class="course-reference"><a href="docs/study-guides/kotlin-coroutines-study-guide.pdf" target="_blank" rel="noopener noreferrer">Optional companion PDF ↗</a><span>A separate study guide for further reading.</span></p><small>Chapter content and the companion PDF are available offline after caching. External documentation requires internet.</small></footer>`;
+  return `<section class="section-sources course-resources" id="chapter-resources" tabindex="-1" aria-labelledby="resources-heading"><h3 id="resources-heading">Go deeper · Chapter resources</h3>${chapter.sources.map(source=>`<p class="course-reference"><a data-reference-link href="${escape(safeHref(source.url))}" target="_blank" rel="noopener noreferrer">${escape(source.title)} ↗</a><span>${escape(source.description)}</span></p>`).join('')}<p class="course-reference"><a href="docs/study-guides/kotlin-coroutines-study-guide.pdf" target="_blank" rel="noopener noreferrer">Optional companion PDF ↗</a><span>A separate study guide for further reading.</span></p><small>Chapter content and the companion PDF are available offline after caching. External documentation requires internet.</small></section>`;
  }
  window.CoroutineCourse={render,renderResources};
 })();
