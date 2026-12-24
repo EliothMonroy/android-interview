@@ -82,3 +82,9 @@ Independent technical review found the existing coroutine rules largely sound; t
 Checked the 32 coroutines chapters against current Kotlin, kotlinx.coroutines, and Android documentation, and compiled every example with Kotlin 2.5.0 and kotlinx.coroutines 1.11.0. Of 28 examples, 21 console programs and three JUnit classes ran on the JVM with the described results; the ViewModel loading and Views collection examples were also driven on the JVM, while the Compose function was only compiled. Nothing ran on an Android device.
 
 Corrections: `take` is no longer described as a terminal operator; an expired `withTimeout` is identified as a cancellation exception that can end work silently; the chapter about catching around `launch` now shows that case; deprecations of `Job` arguments to builders (1.11) and `NonCancellable` (1.12 release candidate) are noted; and two source links whose pages no longer cover the cited topic were replaced. Chapter IDs, order, and the PDF are unchanged.
+
+## Primer audit · 24 December 2026
+
+Audited the 102 primer lessons for technical accuracy. All 50 Kotlin, data-structure, and algorithm examples compiled with Kotlin 2.5.0 and ran. Of the 52 Android and system design snippets, 50 compiled against AndroidX and the Android 37 SDK with app-specific types stubbed, the Gradle example was checked against the Android Gradle Plugin 9.5.1 API, and the Play services location example was only read. Nothing ran on an Android device.
+
+Corrections: eight quizzes that repeated the interview question above them were rewritten; joke or giveaway options in system design quizzes were replaced; the R8 example uses the current `optimization` block; and notes cover Navigation 3, Room 3, state-based text fields, Compose test v2 APIs, and Apollo Kotlin 4 error handling. The app now shuffles quiz options in a fixed order per lesson, because the correct answer had been the second option in 68 of 102 quizzes. Lesson IDs are unchanged.

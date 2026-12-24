@@ -18,7 +18,7 @@ The PDF is optional further reading. The web course does not reproduce its page 
 
 ## Run offline
 
-**From the live site:** open it once and wait for “Ready for offline study” (shown in the sidebar on wider screens). After that the guide, including the PDF, opens without a connection, and also when the server is failing or takes more than three seconds to answer. You can install it from the browser menu. Reference links and other pages of the site still need internet. Clearing site data, or the browser evicting it, removes the cached files and your progress.
+**From the live site:** open it once and wait for “Ready for offline study” (at the top on phones, in the sidebar on wider screens). After that the guide, including the PDF, opens without a connection, and also when the server is failing or takes more than three seconds to answer. You can install it from the browser menu. Reference links and other pages of the site still need internet. Clearing site data, or the browser evicting it, removes the cached files and your progress.
 
 **From a local copy:** open `index.html` directly in a browser and keep the sibling files and the `docs/` directory with it. No installation, CDN, API, or network is required, so this is the most reliable long-term option. Copying code may require manual selection when clipboard permissions are unavailable.
 
