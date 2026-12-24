@@ -145,14 +145,14 @@ const additions = {
       "question": "What evidence would show this slice is resilient?",
       "answer": "Demonstrate initial loading, successful content, an empty result, failure without cache, and a failed refresh that leaves cached content usable. Show retry recovering and cancellation preventing an older search from replacing a newer one. Use a fake repository for deterministic state tests and UI assertions for visible controls and messages. Recreate the screen to verify query restoration, and explain how durable records reload after process loss. Include accessibility and offline behavior. Each claim should correspond to an observed behavior or test, not simply an architecture diagram.",
       "quiz": {
-        "question": "What evidence would show this slice is resilient?",
+        "question": "The feed is showing cached titles when a refresh fails. What should the screen do next?",
         "options": [
-          "A screenshot of the happy path",
-          "Tests and explanations covering failure and lifecycle changes",
-          "A large number of architecture layers"
+          "Emit Failed so the message and a retry button replace the list",
+          "Keep Content with stale = true and show the error with a retry",
+          "Emit Loading until an automatic retry eventually succeeds"
         ],
         "correct": 1,
-        "explanation": "Resilience is observable behavior under failure and lifecycle change."
+        "explanation": "Cached titles stay readable while the failure remains visible and recoverable. Failed and Loading carry no titles, so either one would discard usable content."
       }
     }
   ],
@@ -168,14 +168,14 @@ const additions = {
       "question": "What makes a performance claim credible?",
       "answer": "A reproducible baseline, comparable measurements on representative devices, a clearly named metric, and a tradeoff discussion. Distinguish observed correlation from demonstrated cause.",
       "quiz": {
-        "question": "What makes a performance claim credible?",
+        "question": "Your change moves median startup from 900 to 600 ms, but p95 from 1,800 to 2,100 ms. How do you report it?",
         "options": [
-          "A percentage without context",
-          "A controlled comparison and clearly defined metric",
-          "The most complex implementation"
+          "Report the 33% median gain and leave out the few slow starts",
+          "Report both results and explain the regression in slow starts",
+          "Average the two percentages into one overall improvement"
         ],
         "correct": 1,
-        "explanation": "Measurement context makes the result interpretable and the engineering decision defensible."
+        "explanation": "The median improved by about 33% while p95 regressed by about 17%. Omitting the tail or averaging the percentages would misstate what users experienced."
       }
     }
   ]

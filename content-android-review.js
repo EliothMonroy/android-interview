@@ -14,6 +14,7 @@
       useCase: "Display one account's recent notes from local storage while database updates drive the UI. Use bound parameters, a stable tie-break order, and a query-shaped index; inspect the query plan with realistic data before adding more indexes or loading larger histories.",
       language: 'kotlin',
       code: `// Room 2 example; requires compiler setup and a RoomDatabase.
+// Room 3 keeps these annotations in the androidx.room3 package.
 @Entity(tableName = "notes", indices = [Index(value = ["ownerId", "updatedAt"])])
 data class NoteRow(
     @PrimaryKey val id: String,

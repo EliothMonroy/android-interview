@@ -26,7 +26,7 @@ render(body)`,
     pitfall: 'no-cache permits storage but requires validation before reuse. no-store forbids HTTP cache storage; private forbids shared-cache storage, not a user’s private cache. None replaces encryption or account isolation. A 304 is not an empty successful catalog.',
     question: 'Is a Room offline database equivalent to an HTTP cache?',
     answer: 'No. It owns app records and synchronization rules; the HTTP cache owns response reuse. Decide offline retention and privacy separately, rather than accidentally persisting sensitive responses through an application cache.',
-    quiz: {question: 'What does a valid 304 response let the client reuse?', options: ['The matching cached representation body', 'Any cached account’s body', 'An empty list'], correct: 0, explanation: 'The validator identifies an existing representation; the response updates validation metadata without resending that body.'}},
+    quiz: {question: 'What does a valid 304 response let the client reuse?', options: ['The matching cached representation body', 'The newest cached body, whatever request stored it', 'Only the headers; the body must be downloaded'], correct: 0, explanation: 'The validator identifies an existing representation; the response updates validation metadata without resending that body.'}},
   {id: 'graphql-mutation-state', title: 'GraphQL mutations & optimistic UI', language: 'kotlin',
     summary: 'A mutation returns selected data but can also return transport, GraphQL or domain errors. Show a reversible optimistic overlay, then reconcile canonical state. Stable entity keys update normalized records; list membership may still require explicit cache updates or refetching.',
     useCase: 'Make a bookmark toggle feel immediate while a mutation is pending.',
@@ -46,7 +46,7 @@ fun finish(s: BookmarkState, opId: String, serverValue: Boolean?): BookmarkState
     pitfall: 'A whole-cache snapshot rollback can erase newer edits. Remove only the failed operation’s overlay. HTTP 200 does not prove mutation success; null fields may reflect errors. Repeated non-idempotent mutations need an operation-ID strategy.',
     question: 'How should an app handle a timed-out optimistic mutation?',
     answer: 'Show a pending/uncertain state and reconcile or safely retry using server-supported deduplication. A timeout says the response is unknown, not that the server rejected the change. Keep cancellation distinct from a known business rejection.',
-    quiz: {question: 'Why identify an optimistic change by operation ID?', options: ['To make all writes automatically transactional', 'To reconcile or remove that change without overwriting unrelated state', 'To bypass server validation'], correct: 1, explanation: 'An operation-scoped overlay prevents a stale completion or rollback from clobbering another update.'}},
+    quiz: {question: 'Why identify an optimistic change by operation ID?', options: ['To make the server process mutations in order', 'To reconcile or remove that change without overwriting unrelated state', 'To make the mutation atomic across cached entities'], correct: 1, explanation: 'An operation-scoped overlay prevents a stale completion or rollback from clobbering another update.'}},
   {id: 'api-evolution', title: 'API compatibility & old clients', language: 'kotlin',
     summary: 'Mobile releases remain installed for months. Prefer additive optional fields, stable semantics and explicit deprecation periods. Keep old operations working while adoption is measured. Treat unknown enum values and cached payloads deliberately; schema changes still need contract tests.',
     useCase: 'Add a delivery state without crashing older clients or mislabeling orders.',
@@ -85,6 +85,6 @@ suspend fun refreshProfile() {
     pitfall: 'Checking only the account ID fails for logout/login to the same account. Checking before a suspending write without coordinating account switching leaves a race. Isolate database, HTTP/image caches, sockets and queued work too.',
     question: 'Why is cancellation alone insufficient?',
     answer: 'Cancellation is cooperative and completion may already be queued. Session generation rejects stale results even after returning to the same account. The account-scoped store and credentials must remain bound to the captured request context.',
-    quiz: {question: 'What closes a race between the session check and saving a response?', options: ['A delay before saving', 'Serializing the check-and-write with account switching', 'Comparing only display names'], correct: 1, explanation: 'Both operations must obey the same coordination rule so an account switch cannot occur between checking and applying the result.'}}
+    quiz: {question: 'What closes a race between the session check and saving a response?', options: ['A delay before saving', 'Serializing the check-and-write with account switching', 'Checking the account ID again just before saving'], correct: 1, explanation: 'Both operations must obey the same coordination rule so an account switch cannot occur between checking and applying the result.'}}
 );
 })();
