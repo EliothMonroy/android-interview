@@ -35,7 +35,7 @@ function route() {
  lesson=section.lessons.find(l=>l.id===(alias||redirect||lid))||section.lessons[0];
  // Moving within a lesson (for example to its resources) keeps open answers and quiz state.
  if(lesson!==previous)render();
- $('route-note').innerHTML=chapterRedirect?'<p class="study-note" id="course-redirect-note">This saved link opens the related reference topic. Your review history is unchanged.</p>'
+ $('route-note').innerHTML=chapterRedirect?'<p class="study-note">This saved link opens the related reference topic. Your review history is unchanged.</p>'
   :resourceAlias?'<p class="study-note" id="course-route-note">The former resources chapters now appear in the relevant chapter footer. This link opens a related chapter and its resources; existing review history is unchanged.</p>':'';
  if(resourceRoute||chapterRedirect)focusLesson();
 }

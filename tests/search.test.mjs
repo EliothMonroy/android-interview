@@ -72,7 +72,7 @@ test('snippets are short, mark their matches and keep the original text',()=>{
  assert.equal(search('coroutine',5).results.length,5);assert.ok(search('coroutine',5).total>5);
 });
 test('the search panel opens from the button and the keyboard and lists linked results',()=>{
- const {w,d,$,type,key,links,close}=boot('#kotlin',{saved:['android/anrs-leaks']});
+ const {d,$,type,key,links,close}=boot('#kotlin',{saved:['android/anrs-leaks']});
  try {
   assert.equal($('find-dialog').open,false);$('find-open').click();assert.equal($('find-dialog').open,true);assert.equal(d.activeElement,$('find-input'));
   assert.match($('find-status').textContent,/^Search 134 lessons/);assert.equal(links().length,0);

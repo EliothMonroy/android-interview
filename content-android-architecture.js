@@ -21,7 +21,6 @@
       id: 'android-mvvm', title: 'What is MVVM?',
       summary: "Model-View-ViewModel separates responsibilities: the Model holds application data and business rules; the View renders the UI; the ViewModel exposes presentation state and handles actions without owning the View. In this searchable articles screen, a repository supplies model data, ArticlesMvvmViewModel exposes one read-only state stream, and the View forwards query edits. This is MVVM with unidirectional data flow: actions go up and state comes down. MVVM does not require two-way binding, XML, or a particular library.",
       useCase: "Explain who owns search text, loading, results, and errors when building a Compose or Fragment articles screen. Trace an edit from the View into the ViewModel, through a replaceable repository, and back into renderable state; then test that flow without creating a View.",
-      language: 'kotlin',
       code: `// Imports omitted: lifecycle ViewModel/viewModelScope; coroutines
 // Job/launch/ensureActive; flow MutableStateFlow/asStateFlow; IOException.
 // @MainThread is androidx.annotation.MainThread. Article is immutable.
@@ -74,7 +73,6 @@ class ArticlesMvvmViewModel(private val repo: ArticleRepository) : ViewModel() {
       id: 'android-mvi', title: 'What is MVI?',
       summary: "Model-View-Intent organizes interaction as a cycle: the View describes user intent, processing produces new Model state, and the View renders that state. Intent here means a UI action such as QueryChanged, not android.content.Intent. MVI implementations vary; this lesson uses typed intents, immutable state snapshots, a pure reducer, and asynchronous effects outside that reducer. The same articles search runs inside a Jetpack ViewModel, showing that MVI and the ViewModel class are compatible rather than competing choices.",
       useCase: "Make a search screen's transitions explicit enough to review and test independently of networking. Trace QueryChanged to a loading state, run the repository effect, and reduce its success or failure into the next state. Use reducer tests for transitions and coroutine tests for cancellation and effect ordering.",
-      language: 'kotlin',
       code: `// Reuse ArticleSearchState/ArticleRepository from the MVVM lesson.
 // Same omitted imports and main-safe repository contract; add no framework.
 sealed interface SearchIntent {
@@ -134,7 +132,6 @@ class ArticlesMviViewModel(private val repo: ArticleRepository) : ViewModel() {
       id: 'android-mvvm-vs-mvi', title: 'MVVM vs MVI',
       summary: "MVVM emphasizes the separation between View, presentation state, and application model. MVI emphasizes an explicit intent-to-state cycle, often with a reducer and controlled effects. They overlap: MVVM can use unidirectional data flow, and an MVI implementation commonly lives in a Jetpack ViewModel. For the same searchable articles screen, both can expose identical state and behavior. The adapters below connect the same UI to either implementation; the design difference is how actions and transitions are organized internally.",
       useCase: "Compare architecture choices using one scenario: type kot, replace it with kotlin before the first request finishes, and show only the latest results. Evaluate how each design expresses loading, failure, cancellation, restoration, and tests. Prefer the smallest conventions that make your team's actual transition complexity clear.",
-      language: 'kotlin',
       code: `// Uses both previous ViewModels and their common ArticleSearchState.
 // Imports omitted: StateFlow, Compose Material3/layout/lazy APIs,
 // getValue, and androidx.lifecycle.compose.collectAsStateWithLifecycle.

@@ -4,7 +4,6 @@ window.PRIMERS.push({
   "title": "Kotlin Coroutines",
   "subtitle": "A practical reference for suspension, async/await, ownership, streams, and Android lifetimes.",
   "type": "course",
-  "icon": "Co",
   "lessons": [
     {
       "id": "coroutines-01",

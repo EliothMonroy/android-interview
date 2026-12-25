@@ -1,7 +1,7 @@
 /* Independent, browser-readable lessons. No runtime dependencies. */
 window.PRIMERS = [...(window.PRIMERS || []),
   {
-    id: 'kotlin', title: 'Kotlin Primer', subtitle: 'Write clear Kotlin under interview pressure.', icon: 'K',
+    id: 'kotlin', title: 'Kotlin Primer', subtitle: 'Write clear Kotlin under interview pressure.',
     sources: [
       { title: 'Kotlin: null safety', url: 'https://kotlinlang.org/docs/null-safety.html' },
       { title: 'Kotlin: collections', url: 'https://kotlinlang.org/docs/collections-overview.html' },
@@ -14,7 +14,7 @@ window.PRIMERS = [...(window.PRIMERS || []),
       {
         id: 'kotlin-null', title: 'Null safety & early returns',
         summary: "Nullable types make absence part of a function contract instead of an assumption callers must remember. In positiveCount, safe calls trim and parse only when their receiver exists. A missing value, invalid number, or number outside the Int range reaches the Elvis early return. After that guard, count is a non-null Int, and coerceAtLeast turns negative inputs into zero while preserving positive values.",
-        useCase: "Use this pattern at form, configuration, and network boundaries where missing or malformed text is expected. State whether zero is an acceptable fallback; return a richer validation result when the caller must distinguish absence, invalid syntax, and a negative value.", language: 'kotlin',
+        useCase: "Use this pattern at form, configuration, and network boundaries where missing or malformed text is expected. State whether zero is an acceptable fallback; return a richer validation result when the caller must distinguish absence, invalid syntax, and a negative value.",
         code: `fun positiveCount(raw: String?): Int {
     val count = raw?.trim()?.toIntOrNull() ?: return 0
     return count.coerceAtLeast(0)
@@ -29,7 +29,7 @@ window.PRIMERS = [...(window.PRIMERS || []),
       {
         id: 'kotlin-collections', title: 'Collections & mutability',
         summary: "Collection interfaces describe which operations a reference exposes. List supports reading, while MutableList also supports changes; val restricts reassignment of the reference. uniqueSorted uses mutation only inside the function: a local set removes repeated integers, then sorted creates an ascending result list. With n inputs and k distinct values, expected set insertion plus sorting costs O(n + k log k), with O(k) auxiliary and result storage.",
-        useCase: "Keep temporary builders private when assembling a result, then expose a List so callers use a clear reading contract. For shared state, also decide who owns the underlying collection and whether mutable elements require snapshots or independent copies.", language: 'kotlin',
+        useCase: "Keep temporary builders private when assembling a result, then expose a List so callers use a clear reading contract. For shared state, also decide who owns the underlying collection and whether mutable elements require snapshots or independent copies.",
         code: `fun uniqueSorted(values: List<Int>): List<Int> {
     val seen = mutableSetOf<Int>()
     for (value in values) seen.add(value)
@@ -45,7 +45,7 @@ window.PRIMERS = [...(window.PRIMERS || []),
       {
         id: 'kotlin-models', title: 'Data classes & sealed states',
         summary: "Data classes generate value-oriented equality, hashing, destructuring, and copying from primary-constructor properties. A sealed hierarchy models alternatives that can carry different data. Here Loading is a singleton, Ready contains people, and Failed contains a message. label covers each alternative and obtains state-specific fields through smart casts. The model prevents a single state value from claiming loading, success, and failure simultaneously, unlike independently maintained boolean flags.",
-        useCase: "Use a sealed state for a screen or operation whose valid outcomes are known, with data attached only where meaningful. Data classes help compare snapshots and write assertions, provided the objects and nested collections follow a consistent mutation policy.", language: 'kotlin',
+        useCase: "Use a sealed state for a screen or operation whose valid outcomes are known, with data attached only where meaningful. Data classes help compare snapshots and write assertions, provided the objects and nested collections follow a consistent mutation policy.",
         code: `data class Person(val id: Long, val name: String)
 sealed interface LoadState {
     data object Loading : LoadState
@@ -65,7 +65,7 @@ fun label(state: LoadState): String = when (state) {
       {
         id: 'kotlin-functions', title: 'Functions, lambdas & scope',
         summary: "A higher-order function accepts behavior as a value, separating traversal from the transformation applied to each item. transformNames maps every name with the supplied function, defaulting to normalized(), which trims whitespace and lowercases text. The extension adds convenient call syntax without modifying String. Scope functions have different contracts: let returns its block result, while apply returns the receiver, so their choice should communicate the intended result.",
-        useCase: "Accept a lambda when callers share an algorithm but vary one operation, such as formatting names for display versus matching. Keep extension names narrow enough to reveal their actual policy; trimming and lowercasing do not implement every meaning of text normalization.", language: 'kotlin',
+        useCase: "Accept a lambda when callers share an algorithm but vary one operation, such as formatting names for display versus matching. Keep extension names narrow enough to reveal their actual policy; trimming and lowercasing do not implement every meaning of text normalization.",
         code: `fun String.normalized(): String = trim().lowercase()
 fun transformNames(
     names: List<String>,
@@ -82,7 +82,7 @@ fun transformNames(
       {
         id: 'kotlin-sequences', title: 'Sequences & practical complexity',
         summary: "Sequences request elements lazily as a terminal operation consumes them, allowing several transformations to run on one element before moving to the next. firstPositiveSquares filters values in input order, squares each accepted integer as a Long, and stops after three matches. toList triggers traversal and materializes the result. It may inspect all n values when matches are scarce, but it avoids full intermediate filtered and mapped lists.",
-        useCase: "Consider sequences for a multistep pipeline over a large input when downstream take or first can avoid substantial work. Explain the distribution of matches as well as input size, because three early positives and three late positives produce very different traversal costs.", language: 'kotlin',
+        useCase: "Consider sequences for a multistep pipeline over a large input when downstream take or first can avoid substantial work. Explain the distribution of matches as well as input size, because three early positives and three late positives produce very different traversal costs.",
         code: `fun firstPositiveSquares(values: List<Int>): List<Long> =
     values.asSequence()
         .filter { it > 0 }
@@ -99,7 +99,7 @@ fun transformNames(
       {
         id: 'kotlin-coroutines', title: 'Structured concurrency',
         summary: "Structured concurrency keeps concurrent work inside an owning scope with a defined completion and cancellation boundary. loadTogether starts two async children before awaiting either result, so their suspending work can overlap. coroutineScope returns their Pair only after successful completion and waits for its children to finish. The children inherit the caller context, so concurrency here does not promise separate threads or make blocking operations safe on the main thread.",
-        useCase: "Use this all-or-fail pattern when a result requires two independent requests, such as profile data and permissions. Keep dependent requests sequential, and choose explicit dispatchers or main-safe repository APIs when an operation performs blocking I/O or substantial CPU work.", language: 'kotlin',
+        useCase: "Use this all-or-fail pattern when a result requires two independent requests, such as profile data and permissions. Keep dependent requests sequential, and choose explicit dispatchers or main-safe repository APIs when an operation performs blocking I/O or substantial CPU work.",
         code: `// Requires kotlinx-coroutines-core.
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
@@ -120,7 +120,7 @@ suspend fun <A, B> loadTogether(
     ]
   },
   {
-    id: 'structures', title: 'Data Structures Primer', subtitle: 'Choose the right shape for your data.', icon: '▦',
+    id: 'structures', title: 'Data Structures Primer', subtitle: 'Choose the right shape for your data.',
     sources: [
       { title: 'Kotlin: collection types', url: 'https://kotlinlang.org/docs/collections-overview.html' },
       { title: 'Princeton: data structure costs', url: 'https://algs4.cs.princeton.edu/cheatsheet/' }
@@ -129,7 +129,7 @@ suspend fun <A, B> loadTogether(
       {
         id: 'structures-arrays', title: 'Arrays & prefix sums',
         summary: 'Arrays offer O(1) indexed access and fixed size. Prefix sums trade O(n) preprocessing and space for O(1) range sums.',
-        useCase: 'Answer many sum queries over an unchanged sequence.', language: 'kotlin',
+        useCase: 'Answer many sum queries over an unchanged sequence.',
         code: `fun prefixSums(values: IntArray): LongArray {
     val prefix = LongArray(values.size + 1)
     for (i in values.indices) {
@@ -147,7 +147,7 @@ suspend fun <A, B> loadTogether(
       {
         id: 'structures-hashing', title: 'Hash maps & sets',
         summary: 'A map associates keys with values; a set keeps unique values. Hash-based lookup and insertion are O(1) expected, not guaranteed.',
-        useCase: 'Count frequencies, detect duplicates, or replace a repeated linear search.', language: 'kotlin',
+        useCase: 'Count frequencies, detect duplicates, or replace a repeated linear search.',
         code: `fun frequencies(values: IntArray): Map<Int, Int> {
     val counts = HashMap<Int, Int>()
     for (value in values) {
@@ -164,7 +164,7 @@ suspend fun <A, B> loadTogether(
       {
         id: 'structures-deque', title: 'Stacks & queues',
         summary: 'Stacks are last-in, first-out; queues are first-in, first-out. ArrayDeque supports efficient operations at both ends.',
-        useCase: 'Use a stack for matching delimiters and a queue for breadth-first traversal.', language: 'kotlin',
+        useCase: 'Use a stack for matching delimiters and a queue for breadth-first traversal.',
         code: `fun balancedParentheses(text: String): Boolean {
     val stack = ArrayDeque<Char>()
     for (c in text) when (c) {
@@ -186,7 +186,7 @@ suspend fun <A, B> loadTogether(
       {
         id: 'structures-linked', title: 'Linked lists & pointer rewiring',
         summary: 'Nodes hold values and links. Indexed lookup is O(n); insertion after a known node is O(1).',
-        useCase: 'Practice pointer invariants and in-place reversal; prefer arrays for ordinary indexed workloads.', language: 'kotlin',
+        useCase: 'Practice pointer invariants and in-place reversal; prefer arrays for ordinary indexed workloads.',
         code: `class Node(val value: Int, var next: Node? = null)
 fun reverse(head: Node?): Node? {
     var previous: Node? = null
@@ -208,7 +208,7 @@ fun reverse(head: Node?): Node? {
       {
         id: 'structures-tree', title: 'Binary search trees',
         summary: 'A BST puts smaller keys on the left and larger keys on the right. Search is O(h), where h is tree height.',
-        useCase: 'Maintain ordered keys and reason about range queries or in-order traversal.', language: 'kotlin',
+        useCase: 'Maintain ordered keys and reason about range queries or in-order traversal.',
         code: `class TreeNode(
     val key: Int,
     var left: TreeNode? = null,
@@ -233,7 +233,7 @@ fun contains(root: TreeNode?, target: Int): Boolean {
       {
         id: 'structures-heap', title: 'Heaps & top-k',
         summary: 'A min-heap exposes its smallest value in O(1), with O(log n) insert/remove. It does not keep every element sorted.',
-        useCase: 'Keep only the k largest values in a stream using a heap of size k.', language: 'kotlin',
+        useCase: 'Keep only the k largest values in a stream using a heap of size k.',
         code: `// Kotlin/JVM (also available on Android).
 import java.util.PriorityQueue
 
@@ -256,7 +256,7 @@ fun topK(values: IntArray, k: Int): List<Int> {
     ]
   },
   {
-    id: 'algorithms', title: 'Algorithms Primer', subtitle: 'Recognize the pattern. Explain the tradeoff.', icon: '⌘',
+    id: 'algorithms', title: 'Algorithms Primer', subtitle: 'Recognize the pattern. Explain the tradeoff.',
     sources: [
       { title: 'Princeton: algorithm costs', url: 'https://algs4.cs.princeton.edu/cheatsheet/' },
       { title: 'Kotlin: ordering', url: 'https://kotlinlang.org/docs/collection-ordering.html' },
@@ -266,7 +266,7 @@ fun topK(values: IntArray, k: Int): List<Int> {
       {
         id: 'algorithms-binary', title: 'Binary search',
         summary: 'Halve a sorted search space using a monotonic decision. O(log n) time and O(1) space.',
-        useCase: 'Find an insertion position, a value, or the first feasible answer.', language: 'kotlin',
+        useCase: 'Find an insertion position, a value, or the first feasible answer.',
         code: `fun lowerBound(a: IntArray, target: Int): Int {
     var left = 0
     var right = a.size // exclusive
@@ -286,7 +286,7 @@ fun topK(values: IntArray, k: Int): List<Int> {
       {
         id: 'algorithms-sort', title: 'Merge sort & ordering',
         summary: 'Split, sort each half, then merge. Merge sort takes O(n log n) time and O(n) peak auxiliary space.',
-        useCase: 'Explain stable sorting, or sort before applying two pointers or interval merging.', language: 'kotlin',
+        useCase: 'Explain stable sorting, or sort before applying two pointers or interval merging.',
         code: `fun mergeSort(a: IntArray): IntArray {
     if (a.size <= 1) return a.copyOf()
     val mid = a.size / 2
@@ -311,7 +311,7 @@ fun topK(values: IntArray, k: Int): List<Int> {
       {
         id: 'algorithms-window', title: 'Sliding window',
         summary: 'Maintain a valid contiguous window while moving each boundary forward. Avoid rechecking every substring.',
-        useCase: 'Find the longest substring without repeated characters.', language: 'kotlin',
+        useCase: 'Find the longest substring without repeated characters.',
         code: `fun longestUnique(text: String): Int {
     val last = HashMap<Char, Int>()
     var left = 0
@@ -334,7 +334,7 @@ fun topK(values: IntArray, k: Int): List<Int> {
       {
         id: 'algorithms-bfs', title: 'Breadth-first search',
         summary: 'A queue explores a graph in distance layers. BFS finds shortest path lengths when every edge has equal cost.',
-        useCase: 'Find minimum hops in a graph or steps through an unweighted grid.', language: 'kotlin',
+        useCase: 'Find minimum hops in a graph or steps through an unweighted grid.',
         code: `fun distances(graph: List<List<Int>>, start: Int): IntArray {
     require(start in graph.indices)
     val distance = IntArray(graph.size) { -1 }
@@ -360,7 +360,7 @@ fun topK(values: IntArray, k: Int): List<Int> {
       {
         id: 'algorithms-dfs', title: 'Depth-first search',
         summary: 'Explore one branch before its siblings. DFS supports reachability, connected components, and traversal-based reasoning.',
-        useCase: 'Count reachable vertices without risking the call stack on a deep graph.', language: 'kotlin',
+        useCase: 'Count reachable vertices without risking the call stack on a deep graph.',
         code: `fun reachable(graph: List<List<Int>>, start: Int): Int {
     require(start in graph.indices)
     val seen = BooleanArray(graph.size)
@@ -392,7 +392,7 @@ fun topK(values: IntArray, k: Int): List<Int> {
       {
         id: 'algorithms-dp', title: 'Dynamic programming',
         summary: 'Define a state, recurrence, base case, and evaluation order. Reuse solutions to overlapping subproblems.',
-        useCase: 'Find the fewest positive-denomination coins needed for an amount, with unlimited copies of each coin.', language: 'kotlin',
+        useCase: 'Find the fewest positive-denomination coins needed for an amount, with unlimited copies of each coin.',
         code: `fun minCoins(coins: IntArray, amount: Int): Int {
     require(amount in 0..100_000 && coins.all { it > 0 })
     val unreachable = amount + 1
@@ -420,7 +420,7 @@ fun topK(values: IntArray, k: Int): List<Int> {
 (() => {
   const section = id => window.PRIMERS.find(primer => primer.id === id);
   const lesson = (id, title, summary, useCase, code, pitfall, question, answer, quizQuestion, options, correct, explanation) => ({
-    id, title, summary, useCase, code, language: 'kotlin', pitfall, question, answer,
+    id, title, summary, useCase, code, pitfall, question, answer,
     quiz: { question: quizQuestion, options, correct, explanation }
   });
   section('kotlin').sources.push(
