@@ -6,6 +6,8 @@ A mobile-first, dependency-free study website with 102 primer lessons across Kot
 
 Each lesson has a Kotlin example, a practical use case, a pitfall, a revealable interview answer, and an immediate-feedback quiz. The algorithms section also includes a step-through binary search lab. Reviewed lessons and light/dark/system preferences stay in local browser storage. The app makes no analytics or remote calls.
 
+**Search** (⌘K or Ctrl+K) finds lessons by title, explanation, code, and interview question, and works offline. Quizzes are not searched, and a match inside a hidden answer is labelled without quoting the answer.
+
 ## Kotlin Coroutines course
 
 Select **Kotlin Coroutines** for an independent web reference: suspension, async/await, ownership, cancellation, failures, dispatchers, streams, Android lifecycle, testing, and shared state. Each topic provides explanations and focused examples, with relevant official documentation in its footer. Chapter navigation, code copying, revealable interview answers, and local review tracking work offline.
@@ -48,6 +50,7 @@ CI runs the same commands on every pull request and on pushes to `main`. GitHub 
 | --- | --- |
 | `index.html`, `styles.css`, `app.js` | Page, styles, navigation, quizzes, progress, and theme |
 | `course.js` | Rendering for the coroutines course |
+| `search.js` | Search index, matching, and ranking; `app.js` draws the results |
 | `content-kotlin.js` | Kotlin, data structures, and algorithms primers |
 | `content-kotlin-review.js` | Further Kotlin, data structures, and algorithms lessons |
 | `content-android.js` | Android and mobile system design primers |

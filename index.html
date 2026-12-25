@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#ffffff"><meta name="description" content="Interactive Kotlin, Kotlin Coroutines, algorithms, Android and mobile system design interview preparation. Works offline.">
 <title>Android Interview · Field Guide</title>
 <meta property="og:type" content="website"><meta property="og:url" content="https://eliothmonroy.github.io/android-interview/"><meta property="og:title" content="Android Interview · Field Guide"><meta property="og:description" content="Interactive Kotlin, Kotlin Coroutines, algorithms, Android and mobile system design interview preparation. Works offline."><meta property="og:image" content="https://eliothmonroy.github.io/android-interview/icons/icon-512.png"><meta property="og:image:alt" content="Android Interview Field Guide icon"><meta name="twitter:card" content="summary">
-<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css?v=12">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css?v=13">
 <script>
 // Runs before first paint so the saved theme never flashes. The browser bar follows later changes made by app.js.
 (()=>{
@@ -16,7 +16,7 @@
  syncBar();new MutationObserver(syncBar).observe(root,{attributeFilter:['data-theme']});
 })();
 </script>
-<script defer src="content-kotlin.js?v=12"></script><script defer src="content-android.js?v=12"></script><script defer src="content-design-extra.js?v=12"></script><script defer src="content-interview-extra.js?v=12"></script><script defer src="content-kotlin-review.js?v=12"></script><script defer src="content-android-review.js?v=12"></script><script defer src="content-design-review.js?v=12"></script><script defer src="content-android-architecture.js?v=12"></script><script defer src="content-coroutines.js?v=12"></script><script defer src="course.js?v=12"></script><script defer src="app.js?v=12"></script>
+<script defer src="content-kotlin.js?v=13"></script><script defer src="content-android.js?v=13"></script><script defer src="content-design-extra.js?v=13"></script><script defer src="content-interview-extra.js?v=13"></script><script defer src="content-kotlin-review.js?v=13"></script><script defer src="content-android-review.js?v=13"></script><script defer src="content-design-review.js?v=13"></script><script defer src="content-android-architecture.js?v=13"></script><script defer src="content-coroutines.js?v=13"></script><script defer src="course.js?v=13"></script><script defer src="search.js?v=13"></script><script defer src="app.js?v=13"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to lesson</a>
@@ -28,10 +28,15 @@
 <div class="sidebar-footer"><span class="badge">LEARN · RECALL · REPEAT</span><p>Small lessons.<br>Stronger interviews.</p><span id="offline-status" role="status">Available as a local download</span></div>
 </aside>
 <div class="workspace">
-<header class="topbar"><div class="breadcrumb"><span class="breadcrumb-root">Field guide / </span><strong id="current-section">Kotlin Primer</strong></div><label class="theme-control"><span>Appearance</span><select id="theme" aria-label="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></header>
+<header class="topbar"><div class="breadcrumb"><span class="breadcrumb-root">Field guide / </span><strong id="current-section">Kotlin Primer</strong></div><div class="topbar-tools"><button class="find-open" id="find-open" type="button" aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.75"/><path d="m10.6 10.6 3.4 3.4"/></svg><span>Search</span><kbd id="find-key" aria-hidden="true"></kbd></button><label class="theme-control"><span>Appearance</span><select id="theme" aria-label="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div></header>
 <main id="main" tabindex="-1"></main>
 <footer class="page-footer"><span>Built for your next Android interview.</span><span>Progress stays on this device. <button id="reset-progress" class="text-button">Reset progress</button></span></footer>
 </div></div>
+<dialog id="find-dialog" class="find-dialog" aria-label="Search lessons">
+<form id="find-form" class="find-form" role="search"><input id="find-input" type="search" aria-label="Search lessons" aria-describedby="find-status" placeholder="Try “memory leak” or StateFlow" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><button class="find-close" id="find-close" type="button">Close</button></form>
+<p id="find-status" class="find-status" role="status"></p>
+<ul id="find-results" class="find-results" aria-label="Matching lessons"></ul>
+</dialog>
 <div id="toast" class="toast" role="status"></div>
 <noscript><p>This interactive guide needs JavaScript enabled. All scripts are included locally; no internet connection is required.</p></noscript>
 </body></html>
