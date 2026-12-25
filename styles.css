@@ -78,8 +78,8 @@ small { font-size: .875rem; }
 .nav-text small { display: none; }
 .nav-count { color: var(--muted); font: .875rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
 .workspace { min-width: 0; }
-.topbar { min-height: 66px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .65rem; padding: .9rem 1.15rem; border-bottom: 1px solid var(--line); }
-.breadcrumb { color: var(--muted); font-size: .875rem; }
+.topbar { min-height: 66px; display: flex; align-items: center; justify-content: space-between; gap: .65rem; padding: .9rem 1.15rem; border-bottom: 1px solid var(--line); }
+.breadcrumb { min-width: 0; color: var(--muted); font-size: .875rem; line-height: 1.35; }
 .breadcrumb strong { color: var(--ink); font-weight: 500; }
 .theme-control { display: flex; align-items: center; gap: .5rem; font-size: .875rem; color: var(--muted); }
 .theme-control select { max-width: 100%; min-height: 36px; padding: .35rem .55rem; border: 1px solid var(--line); background: var(--surface); border-radius: 6px; color: var(--ink); }
@@ -246,6 +246,37 @@ pre code { display: block; min-width: min-content; }
 
 .course-reference > span { display: block; }
 
+/* Search */
+.topbar-tools { display: flex; flex: 0 0 auto; align-items: center; gap: .75rem; }
+.find-open { display: inline-flex; align-items: center; gap: .5rem; min-height: 36px; padding: .35rem .7rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); font-size: .875rem; white-space: nowrap; }
+.find-open:hover, .find-close:hover { background: var(--surface-alt); }
+.find-open kbd { color: var(--muted); font: .75rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.find-dialog { width: min(660px, calc(100% - 1.5rem)); max-width: none; max-height: min(720px, 84vh); max-height: min(720px, 84dvh); margin: 8vh auto auto; padding: 0; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); color: var(--ink); box-shadow: 0 18px 60px #0005; overflow: hidden; }
+.find-dialog[open] { display: flex; flex-direction: column; }
+.find-dialog::backdrop { background: #0c1415a6; }
+.find-form { display: flex; gap: .6rem; padding: .8rem .8rem .5rem; }
+/* 16px text: iOS zooms the page when a smaller field takes focus. */
+.find-form input { flex: 1; min-width: 0; min-height: 44px; padding: .5rem .75rem; border: 1px solid var(--muted); border-radius: 6px; background: var(--bg); color: var(--ink); font-size: 1rem; }
+.find-form input::placeholder { color: var(--muted); opacity: 1; }
+.find-form input:focus-visible { outline-offset: 0; }
+.find-close { min-height: 44px; padding: .5rem .8rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); font-size: .875rem; font-weight: 600; }
+.find-status { margin: 0; padding: 0 1rem .7rem; color: var(--muted); font-size: .875rem; line-height: 1.5; overflow-wrap: anywhere; }
+.find-results { flex: 0 1 auto; min-height: 0; margin: 0; padding: 0; list-style: none; overflow-y: auto; overscroll-behavior: contain; }
+.find-results li { border-top: 1px solid var(--line); }
+.find-result { display: block; padding: .75rem 1rem; text-decoration: none; overflow-wrap: anywhere; }
+.find-result:hover, .find-result:focus-visible { background: var(--surface-alt); }
+.find-result:focus-visible { outline-offset: -3px; }
+.find-result > span { display: block; }
+.find-title { font-weight: 650; line-height: 1.4; }
+.find-place, .find-note { color: var(--muted); font-size: .8125rem; line-height: 1.5; }
+.find-snippet { margin-top: .2rem; color: var(--muted); font-size: .875rem; line-height: 1.55; }
+.find-note { font-style: italic; }
+.find-result mark { background: var(--accent); color: var(--accent-ink); border-radius: 2px; }
+@media (hover: none), (max-width: 759.98px) { .find-open kbd { display: none; } }
+
+/* The icon alone, still named for screen readers. */
+@media (max-width: 359.98px) { .find-open span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+
 /* Phones: keep the shell short so that the lesson starts on the first screen. */
 @media (max-width: 759.98px) {
   .sidebar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem .75rem; padding: .6rem 1rem .4rem; }
@@ -253,7 +284,9 @@ pre code { display: block; min-width: min-content; }
   .nav-list { order: 1; flex: 0 0 100%; min-width: 0; padding: 0 0 .2rem; }
   .sidebar-footer { flex: 1 1 100px; line-height: 1.4; text-align: right; text-wrap: balance; color: var(--muted); }
   .sidebar-footer .badge, .sidebar-footer p, .breadcrumb-root, .theme-control > span, main > .eyebrow { display: none; }
-  .topbar { min-height: 0; flex-wrap: nowrap; padding-top: .4rem; padding-bottom: .4rem; }
+  .topbar { min-height: 0; padding-top: .4rem; padding-bottom: .4rem; }
+  .topbar-tools { gap: .5rem; }
+  .find-dialog { margin-top: .75rem; max-height: calc(100vh - 1.5rem); max-height: calc(100dvh - 1.5rem); }
   main { padding-top: 1rem; }
   h1 { margin-bottom: .4rem; }
   .section-heading > p { line-height: 1.5; margin-bottom: .6rem; }

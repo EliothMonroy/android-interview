@@ -170,11 +170,53 @@ document.addEventListener('click',event=>{
  if(!link||link.hash!==location.hash||event.defaultPrevented||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
  event.preventDefault();focusLesson();
 });
+// Built on first use: most visits never search.
+let lessonIndex,shown;
+const dialog=$('find-dialog'),mac=/mac|iphone|ipad/i.test(navigator.platform);
+const marked=parts=>parts.map(part=>part.hit?`<mark>${escape(part.text)}</mark>`:escape(part.text)).join('');
+function showResults() {
+ const query=$('find-input').value.trim();
+ if(query===shown)return;
+ shown=query;
+ const {total,partial,results}=window.LessonSearch.find(lessonIndex,query);
+ const count=`${total} ${total===1?'lesson':'lessons'}`;
+ $('find-status').textContent=!query?`Search ${lessonIndex.length} lessons, including their code examples.`
+  :!total?`No lessons match “${query}”. Try fewer or shorter words.`
+  :`${partial?`No lesson has all of those words. ${count} with some of them`:count}${total>results.length?` · showing the best ${results.length}`:''}`;
+ $('find-results').innerHTML=results.map(r=>`<li><a class="find-result" href="${hashFor(r.section,r.lesson)}"><span class="find-title">${marked(r.title)}</span><span class="find-place">${escape(r.section.title)} · ${r.section.type==='course'?'Chapter':'Lesson'} ${r.number}${completed.has(keyFor(r.section,r.lesson))?' · ✓ Reviewed':''}</span><span class="find-snippet">${marked(r.snippet)}</span>${r.note?`<span class="find-note">${escape(r.note)}</span>`:''}</a></li>`).join('');
+ $('find-results').scrollTop=0;
+}
+function openSearch() {
+ lessonIndex||=window.LessonSearch.index(sections);
+ readCompleted();shown=undefined;showResults();
+ if(!dialog.open)dialog.showModal();
+ $('find-input').focus();$('find-input').select();
+}
+$('find-key').textContent=mac?'⌘K':'Ctrl K';
+$('find-open').onclick=openSearch;
+$('find-close').onclick=()=>dialog.close();
+$('find-input').oninput=showResults;
+$('find-form').onsubmit=event=>{event.preventDefault();showResults();$('find-results').querySelector('a')?.click();};
+// The dialog has no padding, so a click on the element itself is a click on the backdrop.
+dialog.onclick=event=>{if(event.target===dialog)dialog.close();};
+// Close before the link is followed, so that focus ends on the lesson. Opening a result in a new tab keeps the list.
+$('find-results').onclick=event=>{if(event.target.closest('a')&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey)dialog.close();};
+dialog.onkeydown=event=>{
+ // In a search field the browser would spend the first Escape on clearing the text.
+ if(event.key==='Escape'&&!event.isComposing){event.preventDefault();dialog.close();return;}
+ const step={ArrowDown:1,ArrowUp:-1}[event.key];
+ if(!step||event.isComposing||event.target===$('find-close'))return;
+ const stops=[$('find-input'),...$('find-results').querySelectorAll('a')],next=stops[stops.indexOf(document.activeElement)+step];
+ event.preventDefault();next?.focus();
+};
+document.addEventListener('keydown',event=>{
+ if((event.metaKey||event.ctrlKey)&&!event.altKey&&!event.shiftKey&&event.key.toLowerCase()==='k'){event.preventDefault();openSearch();}
+});
 window.addEventListener('storage',event=>{if(event.key==='aifg-completed'||event.key===null){readCompleted();updateProgress();}});
 window.addEventListener('pageshow',event=>{if(event.persisted){readCompleted();updateProgress();}});
 let width=innerWidth;
 window.addEventListener('resize',()=>{if(innerWidth!==width){width=innerWidth;revealCurrent();}});
-window.addEventListener('hashchange',()=>{route();focusLesson();});route();
+window.addEventListener('hashchange',()=>{if(dialog.open)dialog.close();route();focusLesson();});route();
 // Optional agent access uses the same local reviewed state as the visible UI.
 if(document.modelContext?.registerTool) {
  try { Promise.resolve(document.modelContext.registerTool({

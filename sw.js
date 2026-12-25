@@ -1,5 +1,5 @@
 // `npm run bump` raises VERSION together with the ?v= URLs in index.html.
-const VERSION = 12;
+const VERSION = 13;
 const CACHE = `android-field-guide-v${VERSION}`;
 const NAVIGATION_TIMEOUT_MS = 3000;
 const SHELL = './';
@@ -7,7 +7,7 @@ const STUDY_GUIDE = './docs/study-guides/kotlin-coroutines-study-guide.pdf';
 // Everything the site ships except this worker. scripts/build.mjs packages the same list.
 const ASSETS = [
  SHELL,
- ...['styles.css','app.js','course.js','content-coroutines.js','content-android-architecture.js','content-kotlin.js','content-android.js','content-design-extra.js','content-interview-extra.js','content-kotlin-review.js','content-android-review.js','content-design-review.js'].map(file=>`./${file}?v=${VERSION}`),
+ ...['styles.css','app.js','course.js','search.js','content-coroutines.js','content-android-architecture.js','content-kotlin.js','content-android.js','content-design-extra.js','content-interview-extra.js','content-kotlin-review.js','content-android-review.js','content-design-review.js'].map(file=>`./${file}?v=${VERSION}`),
  './icon.svg','./icons/apple-touch-icon.png','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png',
  './manifest.webmanifest',
  STUDY_GUIDE
