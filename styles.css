@@ -106,7 +106,7 @@ pre code { display: block; min-width: min-content; }
 .answer-card { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 1.4rem 0; }
 .answer-card summary { cursor: pointer; padding: 1rem 0; font-size: .875rem; font-weight: 600; }
 .answer-card[open] summary { padding-bottom: .6rem; }
-.answer-card > p { color: var(--muted); }
+.answer-card > p { font-size: 1rem; color: var(--muted); }
 .quiz-card { background: var(--surface-alt); border-radius: 8px; padding: 1.1rem; margin-top: 1.3rem; }
 .quiz-card h3 { margin-bottom: .7rem; }
 .quiz-card > p { margin-bottom: .8rem; }
