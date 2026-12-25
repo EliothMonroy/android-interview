@@ -12,7 +12,6 @@
       id: 'room-query-model', title: 'Room entities, queries & indexes',
       summary: "Room entities define stored tables and DAO methods define typed access, including parameter binding and observable queries. The example stores globally unique notes and observes at most 50 rows for one owner, ordered by newest timestamp and then ID. Its composite index groups rows by owner and timestamp, helping that access pattern; the extra ID ordering makes equal timestamps deterministic but is not fully supplied by the shown index.",
       useCase: "Display one account's recent notes from local storage while database updates drive the UI. Use bound parameters, a stable tie-break order, and a query-shaped index; inspect the query plan with realistic data before adding more indexes or loading larger histories.",
-      language: 'kotlin',
       code: `// Room 2 example; requires compiler setup and a RoomDatabase.
 // Room 3 keeps these annotations in the androidx.room3 package.
 @Entity(tableName = "notes", indices = [Index(value = ["ownerId", "updatedAt"])])
@@ -40,7 +39,6 @@ interface NotesDao {
       id: 'fragment-compose-disposal', title: 'Fragment view cleanup & Compose disposal',
       summary: "A Fragment instance and its current View hierarchy have different lifetimes: navigation can destroy the view while retaining the Fragment on the back stack. HybridFragment clears its binding in onDestroyView and configures DisposeOnViewTreeLifecycleDestroyed before setting Compose content. The embedded composition therefore ends when that View tree's LifecycleOwner is destroyed. Returning creates a fresh view and composition instead of continuing work tied to the obsolete UI.",
       useCase: "Introduce a Compose panel into an existing Fragment screen during incremental migration. Tie composition and state collection to that view instance, navigate away and back, and verify that the replacement view renders current state without retaining the previous hierarchy.",
-      language: 'kotlin',
       code: `// fragment_hybrid.xml contains a ComposeView with id composePanel.
 class HybridFragment : Fragment(R.layout.fragment_hybrid) {
     private var binding: FragmentHybridBinding? = null
@@ -69,7 +67,6 @@ class HybridFragment : Fragment(R.layout.fragment_hybrid) {
       id: 'compose-scroll-state', title: 'Scroll state, derived values & identity',
       summary: "Compose state should reflect both update frequency and logical identity. The example remembers a LazyListState and derives whether its first visible item index exceeds zero, so the More above decision changes less often than scrolling. Each article uses its stable String ID as a key and keeps a small saveable expansion flag. snapshotFlow can expose snapshot reads to a coroutine collector, emitting a new value when the observed result changes.",
       useCase: "Build a feed whose rows retain expansion when new articles arrive at the top. Derive a simple scroll affordance from list position, and collect scroll thresholds in an effect when analytics or another asynchronous observer needs those changes.",
-      language: 'kotlin',
       code: `@Composable
 fun ExpandableFeed(rows: List<Article>) {
     val listState = rememberLazyListState()
@@ -100,7 +97,6 @@ fun ExpandableFeed(rows: List<Article>) {
       id: 'ui-outcomes-navigation', title: 'UI outcomes & navigation events',
       summary: "Important outcomes should remain discoverable as state while durable business results live in the repository. EditorViewModel exposes a saved note ID through SavedStateHandle, and SaveConfirmation renders an Open saved note button when that ID exists. Navigation happens from the user's click callback rather than during composition. A stopped or recreated UI can render the latest confirmation again, while a fresh launch must reconcile with the persisted note data.",
       useCase: "Handle a save that completes while its screen is stopped, then show a recoverable confirmation when the user returns. Persist the note first, expose the saved record ID as UI state, and let the UI decide when to navigate.",
-      language: 'kotlin',
       code: `class EditorViewModel(private val saved: SavedStateHandle) : ViewModel() {
     val savedId = saved.getStateFlow<String?>("savedId", null)
     // Call after the repository has durably saved the note:

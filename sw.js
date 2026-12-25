@@ -1,5 +1,5 @@
 // `npm run bump` raises VERSION together with the ?v= URLs in index.html.
-const VERSION = 13;
+const VERSION = 14;
 const CACHE = `android-field-guide-v${VERSION}`;
 const NAVIGATION_TIMEOUT_MS = 3000;
 const SHELL = './';

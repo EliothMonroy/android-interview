@@ -8,7 +8,7 @@ section.sources.push(
   {title: 'Data-layer concurrency', url: 'https://developer.android.com/topic/architecture/data-layer'}
 );
 section.lessons.push(
-  {id: 'http-cache-validation', title: 'HTTP caches, ETags & 304', language: 'kotlin',
+  {id: 'http-cache-validation', title: 'HTTP caches, ETags & 304',
     summary: 'A fresh cached response may avoid a request. An ETag lets a stale entry be validated with If-None-Match: 304 reuses its body; 200 supplies a replacement. Respect Cache-Control and Vary. Use an HTTP cache implementation for complete protocol handling.',
     useCase: 'Refresh a catalog without downloading the same representation again.',
     code: `// App-specific uncached transport; returns status/body/headers.
@@ -27,7 +27,7 @@ render(body)`,
     question: 'Is a Room offline database equivalent to an HTTP cache?',
     answer: 'No. It owns app records and synchronization rules; the HTTP cache owns response reuse. Decide offline retention and privacy separately, rather than accidentally persisting sensitive responses through an application cache.',
     quiz: {question: 'What does a valid 304 response let the client reuse?', options: ['The matching cached representation body', 'The newest cached body, whatever request stored it', 'Only the headers; the body must be downloaded'], correct: 0, explanation: 'The validator identifies an existing representation; the response updates validation metadata without resending that body.'}},
-  {id: 'graphql-mutation-state', title: 'GraphQL mutations & optimistic UI', language: 'kotlin',
+  {id: 'graphql-mutation-state', title: 'GraphQL mutations & optimistic UI',
     summary: 'A mutation returns selected data but can also return transport, GraphQL or domain errors. Show a reversible optimistic overlay, then reconcile canonical state. Stable entity keys update normalized records; list membership may still require explicit cache updates or refetching.',
     useCase: 'Make a bookmark toggle feel immediate while a mutation is pending.',
     code: `data class BookmarkState(
@@ -47,7 +47,7 @@ fun finish(s: BookmarkState, opId: String, serverValue: Boolean?): BookmarkState
     question: 'How should an app handle a timed-out optimistic mutation?',
     answer: 'Show a pending/uncertain state and reconcile or safely retry using server-supported deduplication. A timeout says the response is unknown, not that the server rejected the change. Keep cancellation distinct from a known business rejection.',
     quiz: {question: 'Why identify an optimistic change by operation ID?', options: ['To make the server process mutations in order', 'To reconcile or remove that change without overwriting unrelated state', 'To make the mutation atomic across cached entities'], correct: 1, explanation: 'An operation-scoped overlay prevents a stale completion or rollback from clobbering another update.'}},
-  {id: 'api-evolution', title: 'API compatibility & old clients', language: 'kotlin',
+  {id: 'api-evolution', title: 'API compatibility & old clients',
     summary: 'Mobile releases remain installed for months. Prefer additive optional fields, stable semantics and explicit deprecation periods. Keep old operations working while adoption is measured. Treat unknown enum values and cached payloads deliberately; schema changes still need contract tests.',
     useCase: 'Add a delivery state without crashing older clients or mislabeling orders.',
     code: `// App boundary maps wire values; configure decoder compatibility too.
@@ -65,7 +65,7 @@ fun state(dto: OrderDto) = dto.deliveryState
     question: 'When can a deprecated endpoint or GraphQL field be removed?',
     answer: 'After an explicit support policy, usage evidence and migration plan justify it. GraphQL @deprecated communicates intent but keeps the field available. A minimum-version gate needs a graceful upgrade path and should not replace compatibility planning.',
     quiz: {question: 'Which change is most likely to break an existing mutation caller?', options: ['Adding an optional field with a safe default', 'Adding a required argument with no default', 'Documenting an existing field'], correct: 1, explanation: 'Old clients do not send the new required argument, so their operation can fail validation.'}},
-  {id: 'account-response-races', title: 'Account switching & stale responses', language: 'kotlin',
+  {id: 'account-response-races', title: 'Account switching & stale responses',
     summary: 'Cancel account-scoped work and clear visible state on logout. Also guard result application: a request can complete after switching accounts. Capture account identity plus a session generation, and serialize switching with the check-and-write step.',
     useCase: 'Prevent an old profile response from appearing after another user signs in.',
     code: `// Every switch increments generation, even A → B → A.

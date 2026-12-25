@@ -1,7 +1,7 @@
 /* Second content review: focused gaps, appended after the core primers. */
 (() => {
   const lesson = (id, title, summary, useCase, code, pitfall, question, answer, quizQuestion, options, correct, explanation) => ({
-    id, title, summary, useCase, code, language: 'kotlin', pitfall, question, answer,
+    id, title, summary, useCase, code, pitfall, question, answer,
     quiz: { question: quizQuestion, options, correct, explanation }
   });
   const additions = {

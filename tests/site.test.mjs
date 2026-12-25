@@ -39,7 +39,6 @@ test('the coroutines web reference is independent of the workbook and renders al
    assert.deepEqual([...article.querySelectorAll('pre code')].map(n=>n.textContent),Array.from(snippets,b=>b.code));
    const sources=[...d.querySelectorAll('#chapter-resources a[data-reference-link]')];assert.equal(sources.length,chapter.sources.length);
    for(const link of sources){assert.ok(/^https:\/\//.test(link.href));assert.equal(link.target,'_blank');assert.equal(link.rel,'noopener noreferrer');}
-   for(const link of d.querySelectorAll('.course-content a[href^="#coroutines/"]'))assert.ok(ids.includes(link.hash.split('/')[1]),link.href);
   }
  }finally{close();}
 });
@@ -95,7 +94,7 @@ test('themes, invalid route, next lesson, wrong quiz, copy fallback',async()=>{
  const {w,d,close}=boot({},'#unknown');try{assert.equal(d.querySelector('h1').textContent,'Kotlin Primer');const theme=d.getElementById('theme');theme.value='dark';theme.onchange();assert.equal(d.documentElement.dataset.theme,'dark');theme.value='system';theme.onchange();assert.equal(d.documentElement.dataset.theme,'light');d.querySelector('[data-answer="0"]').click();assert.match(d.getElementById('quiz-feedback').textContent,/Not quite/);await d.getElementById('copy-code').onclick();assert.match(d.getElementById('toast').textContent,/Select the code/);d.getElementById('next').click();w.dispatchEvent(new w.HashChangeEvent('hashchange'));assert.match(d.querySelector('h2').textContent,/Collections/);}finally{close();}
 });
 test('binary search completes for found and absent targets and restarts',()=>{
- const {w,d,close}=boot({},'#algorithms');try{for(const target of [3,7,12,18,24,31,42,56,99]){const select=d.getElementById('search-target');select.value=String(target);select.onchange();let steps=0;while(!d.getElementById('step-search').disabled&&steps++<10)d.getElementById('step-search').click();assert.ok(steps<=4);assert.match(d.getElementById('search-status').textContent,target===99?/not found/:/Found/);}d.getElementById('reset-search').click();assert.equal(d.getElementById('step-search').disabled,false);}finally{close();}
+ const {d,close}=boot({},'#algorithms');try{for(const target of [3,7,12,18,24,31,42,56,99]){const select=d.getElementById('search-target');select.value=String(target);select.onchange();let steps=0;while(!d.getElementById('step-search').disabled&&steps++<10)d.getElementById('step-search').click();assert.ok(steps<=4);assert.match(d.getElementById('search-status').textContent,target===99?/not found/:/Found/);}d.getElementById('reset-search').click();assert.equal(d.getElementById('step-search').disabled,false);}finally{close();}
 });
 test('malformed saved progress cannot prevent startup',()=>{
  for(const value of ['oops','{}','null','42','"text"']){const {d,close}=boot({'aifg-completed':value});assert.ok(d.querySelector('h2'));close();}

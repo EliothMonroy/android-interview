@@ -10,7 +10,7 @@
     {title: 'Android vitals', url: 'https://developer.android.com/topic/performance/vitals'}
   );
   section.lessons.push(
-    {id: 'chat-delivery', title: 'Chat: ordering, ACKs & reconnect', language: 'kotlin',
+    {id: 'chat-delivery', title: 'Chat: ordering, ACKs & reconnect',
       summary: 'Persist an optimistic message with a client-generated ID. The server deduplicates retries and assigns conversation order. Distinguish queued, accepted, delivered and read; reconnect by fetching events after a durable cursor.',
       useCase: 'Design a conversation that recovers after a sent message receives no response.',
       code: `data class Ack(val clientId: String, val sequence: Long)
@@ -28,7 +28,7 @@ suspend fun sendPending(message: PendingMessage) {
       question: 'How do you avoid duplicate messages after a lost ACK?',
       answer: 'Retry the same persisted client ID. The server returns the existing result for that ID. Reconcile optimistic and canonical records; server acceptance and recipient delivery remain separate states.',
       quiz: {question: 'A send ACK is lost. What should the retry reuse?', options: ['A fresh timestamp as the message identity', 'The persisted client message ID', 'The last incoming message ID'], correct: 1, explanation: 'A stable client ID lets the server deduplicate and the client reconcile the pending message.'}},
-    {id: 'image-pipeline', title: 'Image feeds & cache budgets', language: 'kotlin',
+    {id: 'image-pipeline', title: 'Image feeds & cache budgets',
       summary: 'An image pipeline checks memory, disk and network, decodes near display size, and cancels obsolete requests. Key transformed images by identity, version and size. Bound cache bytes and prefetch distance; use a maintained loader in production.',
       useCase: 'Keep a photo feed smooth on a memory-constrained phone.',
       code: `// Android LruCache; budget is selected after measurement.
@@ -48,7 +48,7 @@ val decodedBytes = 1080L * 1080 * 4 // Approx. ARGB_8888 pixels.
       question: 'Why include requested size and version in a cache key?',
       answer: 'Different sizes may need different decoded outputs, and a new version must not reuse stale pixels. Account scoping also helps isolate private media; clear corresponding entries on logout.',
       quiz: {question: 'Which best estimates a 1000 × 1000 ARGB_8888 bitmap’s pixel storage?', options: ['Its JPEG file size', 'About 4 million bytes', 'About 1 million bytes'], correct: 1, explanation: 'Four bytes per pixel gives about 4 MB, excluding overhead and additional copies.'}},
-    {id: 'maps-location', title: 'Maps, location & battery', language: 'kotlin',
+    {id: 'maps-location', title: 'Maps, location & battery',
       summary: 'Fetch map content by viewport and zoom, debounce gestures and discard stale responses. Match location accuracy and update frequency to the journey. Nearby discovery can accept coarse or manual location; active navigation has different requirements.',
       useCase: 'Design a nearby-places screen that remains useful when location permission is denied.',
       code: `// Google Play services location; permission handling is separate.
@@ -67,7 +67,7 @@ fusedLocationClient.removeLocationUpdates(callback)
       question: 'How does a map screen avoid showing an old viewport response?',
       answer: 'Associate requests with a viewport key or generation. Cancel obsolete work and apply results only to the current key. Cache nearby regions with expiry, and use clustering or server aggregation at wide zooms.',
       quiz: {question: 'What is the best default for simple nearby browsing?', options: ['High accuracy with frequent updates, so results stay precise', 'The least accuracy and frequency that satisfy the feature', 'Precise location only, with an error screen when it is denied'], correct: 1, explanation: 'Accuracy, frequency and delivery latency trade against battery use; manual or coarse search may be sufficient.'}},
-    {id: 'resumable-media', title: 'Resumable uploads & downloads', language: 'kotlin',
+    {id: 'resumable-media', title: 'Resumable uploads & downloads',
       summary: 'Persist transfer identity, local file access and progress. Resume against a server-confirmed offset, stream bounded chunks and verify completion. Choose scheduling by urgency: deferrable work, user-initiated transfers and media playback have different platform APIs.',
       useCase: 'Upload a large attachment across network changes without starting over.',
       code: `// Illustrative resumable protocol and durable source access.
@@ -88,7 +88,7 @@ suspend fun upload(id: String, source: SeekableSource) {
       question: 'What makes a download resumable safely?',
       answer: 'Persist the partial file and stable resource version. Use a server-supported range request and validate its response; restart if the content changed or ranges are unsupported. Publish the completed file only after integrity checks.',
       quiz: {question: 'Which offset is authoritative after a lost chunk response?', options: ['Bytes the UI tried to send', 'The server-confirmed offset', 'The last offset saved on the device'], correct: 1, explanation: 'The server may already have accepted the chunk even though the client did not receive its response.'}},
-    {id: 'realtime-transport', title: 'Push, sockets & polling', language: 'kotlin',
+    {id: 'realtime-transport', title: 'Push, sockets & polling',
       summary: 'Use a socket for low-latency bidirectional interaction while needed. Push can signal background changes or user-visible events; polling can fit relaxed freshness needs. All transports feed the same durable synchronization path.',
       useCase: 'Keep chat fresh in the foreground and recover after the app is backgrounded.',
       code: `// Illustrative app policy, not an Android execution exemption.
@@ -107,7 +107,7 @@ suspend fun onReconnect() {
       question: 'Should a push payload be the sole source of truth?',
       answer: 'Usually treat it as a hint to reconcile canonical data. Messages can be delayed, duplicated or missed; startup and reconnect sync must recover independently. Protect sensitive notification content.',
       quiz: {question: 'What repairs data missed during disconnection?', options: ['Sending every push with high priority', 'A durable cursor and replay/reconciliation API', 'Reopening the socket and resuming live events'], correct: 1, explanation: 'A durable checkpoint lets the app request changes after its last saved position.'}},
-    {id: 'data-budgets', title: 'Scale feeds with explicit budgets', language: 'kotlin',
+    {id: 'data-budgets', title: 'Scale feeds with explicit budgets',
       summary: 'Scale the client by bounding page sizes, decoded images, retained rows and concurrent requests. Prefer server thumbnails and conditional refreshes. Bigger pages reduce request overhead but increase latency, wasted data and memory pressure.',
       useCase: 'Explain pagination and prefetch choices for a feed on slow or metered networks.',
       code: `data class FeedBudget(
@@ -127,7 +127,7 @@ val sessionBytes = 5L * 30 * 2_000 // Five pages of metadata.
       question: 'Which measurements would tune a page size?',
       answer: 'Time to first content, scroll stalls, bytes wasted after navigation, memory peaks, cache hit rate and request overhead on representative devices and networks. Optimize for the product’s actual freshness and data constraints.',
       quiz: {question: 'What is a downside of aggressively prefetching many pages?', options: ['It rules out cursor-based pagination', 'It can waste bandwidth and evict useful cache entries', 'It increases the number of items in each page'], correct: 1, explanation: 'Prefetched content may never be viewed and still consumes network, memory or disk budgets.'}},
-    {id: 'observability-rollout', title: 'Observe, test & roll out safely', language: 'kotlin',
+    {id: 'observability-rollout', title: 'Observe, test & roll out safely',
       summary: 'Instrument user journeys with latency, failure and freshness metrics. Track crash/ANR and device/network segments. Test interruption, duplicates and old client compatibility, then release gradually with a rollback or feature-disable path.',
       useCase: 'Validate an offline sync redesign without hiding failures behind successful HTTP requests.',
       code: `// App-defined metrics; never include tokens or message bodies.
@@ -150,7 +150,7 @@ suspend fun refreshMeasured() {
       question: 'What belongs in a sync failure test matrix?',
       answer: 'Disconnect before and after server acceptance, terminate between persistence steps, replay duplicates, expire credentials, switch accounts and migrate old databases. Assert durable invariants, such as no lost local edit and no duplicate logical effect.',
       quiz: {question: 'Which metric exposes a growing offline-write backlog?', options: ['Crash-free session rate', 'Age of the oldest unacknowledged operation', 'Average HTTP success rate'], correct: 1, explanation: 'Backlog age reflects whether user changes are reaching durable acknowledgement, even if some requests succeed.'}},
-    {id: 'module-boundaries', title: 'Modules & dependency direction', language: 'kotlin',
+    {id: 'module-boundaries', title: 'Modules & dependency direction',
       summary: 'Use modules when boundaries, ownership or build needs justify them. Features depend on small contracts; data implementations depend on those contracts too. The application composes implementations. Keep the dependency graph acyclic.',
       useCase: 'Let a chat feature be tested without constructing its database and HTTP stack.',
       code: `// :core:messages-api
@@ -169,7 +169,7 @@ class ObserveConversation(private val repository: MessageRepository) {
       question: 'When would you add a domain/use-case layer?',
       answer: 'When reusable or complex business rules benefit from a separate owner. A simple repository call may not need a wrapper. Explain the testability and ownership benefit against the extra indirection.',
       quiz: {question: 'Who should select the concrete repository implementation?', options: ['Each feature module that uses it', 'The app composition/DI boundary', 'The module that defines the contract'], correct: 1, explanation: 'Central wiring keeps consumers dependent on contracts and makes substitutions explicit.'}},
-    {id: 'conflict-deletion', title: 'Conflicts, tombstones & sync', language: 'kotlin',
+    {id: 'conflict-deletion', title: 'Conflicts, tombstones & sync',
       summary: 'Send an edit with its base server revision. On mismatch, merge according to domain rules or ask the user. Represent deletions as versioned tombstones so offline clients can learn them; define retention and full-resync rules.',
       useCase: 'Prevent an old offline device from silently restoring a deleted shared note.',
       code: `data class NoteVersion(
@@ -188,7 +188,7 @@ fun canApply(baseRevision: Long, current: NoteVersion): Boolean =
       question: 'Does every collaborative app need a CRDT?',
       answer: 'No. Server serialization or revision checks with explicit resolution may satisfy the product. CRDTs help selected concurrent merge problems but require suitable data types, metadata, deletion rules and complexity tradeoffs.',
       quiz: {question: 'Why retain a deletion tombstone?', options: ['To inform offline replicas that an entity was deleted', 'To let the server reuse the deleted entity’s ID', 'To let clients skip revision checks'], correct: 0, explanation: 'Without deletion history, an offline replica can mistake an absent record for one that should be uploaded again.'}},
-    {id: 'design-walkthrough', title: 'A system design interview walkthrough', language: 'kotlin',
+    {id: 'design-walkthrough', title: 'A system design interview walkthrough',
       summary: 'For “design a photo feed,” clarify journeys and constraints first. Sketch UI → state owner → repository → database/API, then walk through launch, refresh, offline use and upload. Estimate scale with stated assumptions and investigate the riskiest path.',
       useCase: 'Structure a discussion around decisions, rough capacity and failure recovery.',
       code: `// Hypothetical requirements: label assumptions, then refine.
